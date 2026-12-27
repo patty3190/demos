@@ -188,6 +188,12 @@ label.f,.f{display:block;font-weight:700;margin:16px 0 6px;font-size:.95rem}
 input,select,textarea{width:100%;min-width:0;min-height:50px;padding:11px 13px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font-size:1rem}
 input:focus,select:focus,textarea:focus{border-color:var(--gold)}
 ::placeholder{color:#8a7966}
+/* iOS 的日期欄位會把內距與邊框加在 100% 寬度之外，所以外框畫在外層、欄位本身不留內距 */
+.datebox{height:50px;padding:0 13px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);overflow:hidden}
+.datebox:focus-within{border-color:var(--gold)}
+.datebox input{-webkit-appearance:none;appearance:none;display:block;width:100%;max-width:100%;height:100%;min-height:0;margin:0;padding:0;border:0;border-radius:0;background:transparent;line-height:47px}
+.datebox input::-webkit-date-and-time-value{text-align:left;margin:0}
+select{height:50px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .two>div{min-width:0}
 .summary{background:var(--soft);border-radius:16px;padding:18px;white-space:pre-wrap;overflow-wrap:anywhere;min-height:140px}
@@ -345,7 +351,7 @@ footer small{font-size:.86rem;color:#d3b892}
     <div>
       <div id="qtyList"></div>
       <div class="two">
-        <div><label class="f" for="date">取餐日期</label><input type="date" id="date"></div>
+        <div><label class="f" for="date">取餐日期</label><div class="datebox"><input type="date" id="date"></div></div>
         <div><label class="f" for="time">取餐時間</label><select id="time"><option>11:30</option><option selected>12:00</option><option>12:30</option><option>13:00</option><option>17:30</option><option>18:00</option><option>18:30</option><option>19:00</option></select></div>
       </div>
       <div class="two">
@@ -541,13 +547,16 @@ footer small{font-size:.86rem;color:#d3b892}
   }, {threshold:.08}) : null;
   document.querySelectorAll(".reveal").forEach(function(el){ io ? io.observe(el) : el.classList.add("in"); });
 
-  /* 手機底部按鈕：捲過首屏的按鈕後才出現 */
+  /* 手機底部按鈕：捲過首屏的按鈕後才出現，填預訂表單時收起，避免蓋住欄位 */
   var sticky = document.querySelector(".sticky-cta");
   if("IntersectionObserver" in window){
+    var pastHero = false, ordering = false;
+    var update = function(){ sticky.classList.toggle("show", pastHero && !ordering); };
     new IntersectionObserver(function(es){
       var e = es[es.length - 1];
-      sticky.classList.toggle("show", !e.isIntersecting && e.boundingClientRect.top < 0);
+      pastHero = !e.isIntersecting && e.boundingClientRect.top < 0; update();
     }).observe(document.querySelector(".hero .btns"));
+    new IntersectionObserver(function(es){ ordering = es[es.length - 1].isIntersecting; update(); }, {rootMargin:"0px 0px -35% 0px"}).observe(document.querySelector(".panel"));
   } else sticky.classList.add("show");
 
   /* 捲動進度金線 */
