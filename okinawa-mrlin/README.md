@@ -1,8 +1,8 @@
 # 沖繩旅行家 Mr.Lin — 官網預覽 Demo
 
-沖繩南部包棟民宿、包車司導與租車的一頁式官網預覽，配色取自珊瑚砂、礁湖、福木葉與琉球赤瓦。
+沖繩南部包棟民宿、包車司導與租車的一頁式官網預覽，配色取自沖繩晴天：藍天、白雲、海水與扶桑花。
 
-- 首屏海浪與花瓣、行駛的小車、數字跳動、捲動進場等輕量動畫
+- 首屏海浪與花瓣、飄動的白雲、行駛的小車、數字跳動、捲動進場等輕量動畫
 - 訂房／包車詢問摘要（示範，不會送出資料），可一鍵複製
 - 尊重系統的「減少動態效果」設定
 - 純 HTML / CSS / JavaScript，無需建置
@@ -17,6 +17,5 @@
 | house-minami.jpg | https://www.pexels.com/photo/traditional-japanese-room-with-kotatsu-table-30987884/ |
 | house-seatime.jpg | https://www.pexels.com/photo/tranquil-turquoise-waters-of-okinawa-shoreline-31783924/ |
 | road.jpg | https://www.pexels.com/photo/an-asphalt-road-along-the-shoreline-7968193/ |
-| aquarium.jpg | https://www.pexels.com/photo/a-people-looking-at-the-big-aquarium-5321497/ |
 | water.jpg | https://www.pexels.com/photo/aerial-view-of-pristine-blue-ocean-waters-12087736/ |
-| hero.jpg、hero-m.jpg、og.jpg、senaga.jpg | 沿用原預覽網頁的照片，授權來源未確認，正式上線前請確認或更換 |
+| hero.jpg、hero-m.jpg、og.jpg、senaga.jpg、aquarium.jpg | 沿用原預覽網頁的照片，授權來源未確認，正式上線前請確認或更換 |
