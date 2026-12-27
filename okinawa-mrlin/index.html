@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#fbf7ec">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-32 -32 64 64'%3E%3Cg fill='%23d9433f'%3E%3Cellipse id='p' cy='-16' rx='11' ry='15'/%3E%3Cellipse cy='-16' rx='11' ry='15' transform='rotate(72)'/%3E%3Cellipse cy='-16' rx='11' ry='15' transform='rotate(144)'/%3E%3Cellipse cy='-16' rx='11' ry='15' transform='rotate(216)'/%3E%3Cellipse cy='-16' rx='11' ry='15' transform='rotate(288)'/%3E%3C/g%3E%3Ccircle r='6' fill='%23f2c14e'/%3E%3C/svg%3E">
+<title>沖繩旅行家 Mr.Lin｜南部包棟民宿・包車司導・租車</title>
+<meta name="description" content="定居沖繩 22 年的 Mr.Lin：兩棟可住 1–12 人的沖繩南部獨棟民宿，加上 12 年包車團隊與租車服務，住宿、交通、行程一次搞定。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="沖繩旅行家 Mr.Lin｜南部包棟民宿・包車司導・租車">
+<meta property="og:description" content="住進沖繩南部，像島民一樣旅行。">
+<meta property="og:url" content="https://patty3190.github.io/demos/okinawa-mrlin/">
+<meta property="og:image" content="https://patty3190.github.io/demos/okinawa-mrlin/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@700&amp;family=Noto+Sans+TC:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+/* 配色取自沖繩：珊瑚砂、礁湖、深海、福木葉、琉球赤瓦、扶桑花 */
+:root{
+  --sand:#fbf7ec; --sand2:#f3ead5; --shell:#fffdf8;
+  --lagoon:#12828a; --lagoon-soft:#dcefeb; --deep:#0c4650;
+  --leaf:#2f5d43; --leaf-deep:#1f4431;
+  --tile:#b84a2a; --hibiscus:#c93432; --sun:#f2c14e;
+  --ink:#1d3a3c; --muted:#516769; --line:#e2d8c0;
+  --head:"LXGW WenKai TC","Kaiti TC","BiauKai",serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--sand);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased;padding-bottom:env(safe-area-inset-bottom,0px);overflow-x:clip}
+img,svg{max-width:100%;display:block}
+img{height:auto}
+p,dd{text-wrap:pretty}
+a{color:inherit}
+h1,h2,h3{font-family:var(--head);font-weight:700;line-height:1.3;margin:0}
+h1 span,h2 span{display:inline-block}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--lagoon);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+section{padding:88px 0}
+h2{font-size:clamp(1.8rem,5vw,2.7rem);color:var(--deep)}
+.sub{color:var(--muted);max-width:42em;margin:12px 0 38px}
+.note{font-size:.85rem;color:var(--muted);margin:18px 0 0}
+
+/* 導覽 */
+.topbar{position:sticky;top:0;z-index:20;background:rgba(251,247,236,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar-in{display:flex;align-items:center;gap:12px;min-height:66px}
+.brand{display:flex;align-items:center;gap:9px;font-family:var(--head);font-weight:700;font-size:1.2rem;color:var(--deep);text-decoration:none;white-space:nowrap;min-height:44px}
+.brand svg{width:30px;height:30px;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.brand:hover svg{transform:rotate(144deg)}
+.badge{font-size:.76rem;font-weight:700;color:var(--tile);border:1px solid currentColor;border-radius:6px;padding:1px 8px;white-space:nowrap}
+nav{margin-left:auto;display:flex}
+nav a{padding:10px 12px;min-height:44px;font-size:.95rem;text-decoration:none;white-space:nowrap;background:linear-gradient(var(--hibiscus),var(--hibiscus)) 50% 84%/0 2px no-repeat;transition:background-size .3s}
+nav a:hover{background-size:calc(100% - 24px) 2px}
+
+/* 首屏 */
+.hero{position:relative;overflow:hidden;color:#fff;background:var(--deep);min-height:min(84vh,760px);display:flex;align-items:center}
+.hero picture{position:absolute;inset:0}
+.hero picture img{width:100%;height:100%;object-fit:cover;object-position:0 50%;transform-origin:15% 70%;animation:drift 28s ease-in-out infinite alternate}
+@keyframes drift{to{transform:scale(1.09)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(6,56,66,.72) 0%,rgba(6,56,66,.58) 40%,rgba(6,56,66,0) 72%)}
+.hero-in{position:relative;z-index:3;padding:70px 0 150px}
+.hero-txt{width:min(540px,52%);margin-left:auto}
+.kicker{margin:0;font-weight:700;color:#ffe3a1}
+.hero h1{font-size:clamp(2.4rem,5.4vw,4.1rem);margin:10px 0 16px;text-shadow:0 2px 20px rgba(0,40,46,.45)}
+.hero .lead{margin:0 0 28px;font-size:1.06rem;text-shadow:0 1px 10px rgba(0,40,46,.55)}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 26px;border-radius:14px 14px 14px 4px;border:0;font-weight:700;text-decoration:none;cursor:pointer;transition:transform .25s,background-color .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:none}
+.btn-red{background:var(--hibiscus);color:#fff}.btn-red:hover{background:#ad2826}
+.btn-sea{background:var(--lagoon);color:#fff}.btn-sea:hover{background:#0c6b72}
+.btn-light{background:var(--shell);color:var(--deep)}.btn-light:hover{background:#fff}
+.waves{position:absolute;z-index:2;left:0;right:0;bottom:-1px;height:96px;overflow:hidden;pointer-events:none}
+.waves svg{position:absolute;bottom:0;left:0;width:200%;max-width:none;height:100%}
+.waves svg:nth-child(1){color:rgba(120,205,203,.55);animation:sea 17s linear infinite}
+.waves svg:nth-child(2){color:rgba(255,253,248,.7);animation:sea 12s linear infinite reverse;height:76%}
+.waves svg:nth-child(3){color:var(--sand);animation:sea 21s linear infinite;height:54%}
+@keyframes sea{to{transform:translateX(-50%)}}
+.petal{position:absolute;z-index:2;top:-40px;left:var(--x);width:var(--s);height:var(--s);color:var(--c);opacity:0;animation:fall var(--t) linear var(--d) infinite;pointer-events:none}
+@keyframes fall{0%{opacity:0;transform:translate(0,0) rotate(0)}8%{opacity:.9}50%{transform:translate(-60px,45vh) rotate(200deg) rotateY(160deg)}90%{opacity:.8}100%{opacity:0;transform:translate(-20px,92vh) rotate(420deg) rotateY(320deg)}}
+
+/* 數字 */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin:0 auto;padding:22px 0 10px}
+.stats div{padding:4px 24px;border-left:3px solid var(--lagoon)}
+.stats div:nth-child(2){border-color:var(--tile)}.stats div:nth-child(3){border-color:var(--leaf)}.stats div:nth-child(4){border-color:var(--sun)}
+.stats b{display:block;font-family:var(--head);font-size:clamp(1.7rem,4vw,2.5rem);line-height:1.2;color:var(--deep);font-variant-numeric:tabular-nums}
+.stats span{color:var(--muted);font-size:.95rem}
+
+/* 民宿 */
+.houses{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.house{background:var(--shell);border-radius:26px 26px 26px 6px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 0 var(--line),0 18px 40px -26px rgba(12,70,80,.45)}
+.ph{position:relative;overflow:hidden}
+.ph img{width:100%;aspect-ratio:3/2;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.house:hover .ph img,.spot:hover img{transform:scale(1.05)}
+.ph small{position:absolute;left:14px;bottom:12px;background:rgba(8,50,58,.78);color:#fff;font-size:.78rem;padding:2px 10px;border-radius:6px}
+.house .body{padding:26px 28px 30px;display:flex;flex-direction:column;gap:18px;flex:1}
+.house h3{font-size:1.65rem;color:var(--deep)}
+.house .tagline{margin:2px 0 0;color:var(--tile);font-weight:700}
+.house .desc{margin:0;color:var(--muted)}
+.spec{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;margin:0}
+.spec div{border-top:1px solid var(--line);padding:9px 0}
+.spec dt{font-size:.82rem;color:var(--lagoon);font-weight:700}
+.spec dd{margin:0;font-size:.97rem;line-height:1.5}
+.near{margin:0;font-size:.95rem;color:var(--muted)}
+.near b{color:var(--leaf)}
+.house .btn{margin-top:auto;align-self:flex-start}
+.compare{margin-top:44px}
+.compare h3{font-size:1.45rem;color:var(--deep);margin-bottom:10px}
+table{width:100%;border-collapse:collapse}
+th,td{padding:13px 18px 13px 0;text-align:left;vertical-align:top;border-top:1px solid var(--line)}
+thead th{border-top:0;border-bottom:2px solid var(--lagoon);color:var(--deep);font-family:var(--head);font-size:1.1rem}
+thead td,tbody tr:first-child>*{border-top:0}
+tbody th{width:20%;color:var(--muted);font-weight:500}
+
+/* 包車・租車 */
+.charter{background:var(--leaf-deep);color:#f4f1e2;padding:0}
+.charter-in{display:grid;grid-template-columns:1fr 1.15fr}
+.charter-ph{position:relative;min-height:380px}
+.charter-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:78% 50%}
+.charter-ph small{position:absolute;left:16px;bottom:14px;background:rgba(8,50,58,.78);font-size:.78rem;padding:2px 10px;border-radius:6px}
+.charter-txt{padding:80px max(20px,calc((100vw - 1120px)/2)) 70px 56px}
+.charter h2{color:#fff}.charter .sub{color:#cfdccb;margin-bottom:16px}
+.services{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+.services h3{font-size:1.45rem;color:#ffe3a1;margin-bottom:8px}
+.services p{margin:0 0 12px;color:#dde6d7}
+.services ul{margin:0;padding-left:1.15em}.services li{margin:5px 0}.services li::marker{color:var(--sun)}
+.drive{position:relative;height:62px;margin-bottom:26px;border-bottom:3px solid rgba(255,255,255,.28)}
+.drive::after{content:"";position:absolute;left:0;right:0;bottom:-11px;height:2px;background:repeating-linear-gradient(90deg,var(--sun) 0 18px,transparent 18px 34px)}
+.van{position:absolute;bottom:-3px;left:0;width:92px;animation:go 15s cubic-bezier(.45,.05,.55,.95) infinite alternate}
+.lane{position:absolute;inset:0 92px 0 0}
+@keyframes go{0%,6%{left:0}94%,100%{left:100%}}
+.van .w{transform-box:fill-box;transform-origin:center;animation:spin 1.6s linear infinite alternate}
+.van .bd{animation:bob .9s ease-in-out infinite alternate}
+@keyframes spin{to{transform:rotate(720deg)}}
+@keyframes bob{to{transform:translateY(-1px)}}
+
+/* 景點 */
+.spots{display:grid;grid-template-columns:1.25fr 1fr;gap:28px}
+.spot{margin:0}
+.spot .ph{border-radius:26px 26px 26px 6px}
+.spot:last-child .ph{border-radius:26px 26px 6px 26px}
+.spot img{aspect-ratio:auto;height:360px}
+.spot figcaption{padding-top:14px;color:var(--muted)}
+.spot b{display:block;font-family:var(--head);font-size:1.4rem;color:var(--deep);line-height:1.35}
+.more{display:flex;flex-wrap:wrap;gap:4px 30px;list-style:none;margin:30px 0 0;padding:18px 0 0;border-top:1px solid var(--line);font-weight:500}
+.more li{display:flex;align-items:center;gap:9px}
+.more li::before{content:"";width:9px;height:9px;background:var(--tile);transform:rotate(45deg)}
+
+/* 表單 */
+.ask{background:var(--lagoon-soft)}
+.ask-in{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:start}
+.ask .sub{margin-bottom:26px;color:#3f5b5d}
+.ask-ph{border-radius:26px 26px 6px 26px;overflow:hidden}
+.ask-ph img{width:100%;aspect-ratio:5/4;object-fit:cover;object-position:50% 50%}
+form{background:var(--shell);border-radius:26px 26px 26px 6px;padding:32px;min-width:0}
+fieldset{border:0;margin:0 0 20px;padding:0;min-width:0}
+legend,.field label{display:block;font-weight:700;font-size:.95rem;margin-bottom:6px;padding:0}
+.types{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.types label{position:relative}
+.types input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.types span{display:flex;align-items:center;justify-content:center;min-height:52px;padding:6px;text-align:center;border:2px solid var(--line);border-radius:12px;font-weight:700;transition:.2s}
+.types input:checked+span{border-color:var(--lagoon);background:var(--lagoon);color:#fff}
+.types input:focus-visible+span{outline:3px solid var(--deep);outline-offset:2px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.field{margin-bottom:18px;min-width:0}
+.field input,.field select,.field textarea{display:block;width:100%;min-width:0;max-width:100%;min-height:50px;padding:10px 14px;font-size:1rem;border:1.5px solid #cfc4a8;border-radius:12px;background:#fff}
+.field input[type=date]{-webkit-appearance:none;appearance:none;text-align:left}
+.field input::-webkit-date-and-time-value{text-align:left}
+.field textarea{min-height:92px;resize:vertical}
+form>.btn{width:100%}
+.error{color:#a82321;font-weight:700;margin:12px 0 0}
+.error:empty{display:none}
+.summary{margin-top:24px;padding-top:22px;border-top:2px dashed var(--lagoon)}
+.summary h3{font-size:1.35rem;color:var(--deep)}
+.summary pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;margin:12px 0 18px;padding:16px 18px;background:var(--sand2);border-radius:12px;user-select:text}
+
+/* 常見問題 */
+.faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px}
+details{border-top:1px solid var(--line)}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:62px;padding:12px 0;font-weight:700}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:10px;height:10px;border:solid var(--tile);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);transition:transform .3s;margin:0 6px 4px 0}
+details[open] summary::after{transform:translateY(5px) rotate(225deg)}
+details p{margin:0 0 20px;color:var(--muted)}
+
+/* 聯絡 */
+.contact{position:relative;overflow:hidden;color:#fff;text-align:center;padding:120px 0 130px;background:var(--deep)}
+.contact>img{position:absolute;inset:-6%;width:112%;max-width:none;height:112%;object-fit:cover;animation:float 18s ease-in-out infinite alternate}
+@keyframes float{from{transform:translate(-2%,-1%)}to{transform:translate(2%,2%) scale(1.05)}}
+.contact::before{content:"";position:absolute;inset:0;z-index:1;background:rgba(5,62,74,.56)}
+.contact .wrap{position:relative;z-index:2}
+.contact h2{color:#fff}
+.contact p{max-width:36em;margin:14px auto 28px}
+.contact .todo{font-size:.9rem;margin:22px auto 0}
+
+/* 琉球赤瓦屋簷 */
+.eaves{height:44px;margin-top:-22px;position:relative;z-index:3}
+footer{background:var(--tile);color:#fff3e6;text-align:center;padding:18px 0 40px;font-size:.92rem}
+footer p{margin:0}
+
+/* 捲動進場：沒有 JavaScript 時內容照常顯示 */
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--dl,0s)}
+.js .rv.in{opacity:1;transform:none}
+
+@media(max-width:960px){
+  .charter-in,.ask-in,.faq{grid-template-columns:1fr}
+  .charter-ph{min-height:300px}
+  .charter-txt{padding:56px 20px 64px}
+  .ask-in,.faq{gap:30px}.faq .sub{margin-bottom:0}
+  .ask-ph{display:none}
+}
+@media(max-width:820px){
+  section{padding:64px 0}
+  .topbar-in{flex-wrap:wrap;gap:0 10px;padding-top:4px}
+  nav{order:3;width:calc(100% + 40px);margin:0 -20px;padding:0 10px;overflow-x:auto;scrollbar-width:none}
+  nav::-webkit-scrollbar{display:none}
+  nav a{padding:8px 10px;font-size:.92rem}
+  html{scroll-padding-top:112px}
+  .hero{min-height:min(86svh,740px);align-items:flex-end}
+  .hero picture img{object-position:50% 0;transform-origin:50% 20%}
+  .hero::after{background:linear-gradient(180deg,rgba(6,48,56,0) 14%,rgba(6,48,56,.7) 37%,rgba(6,48,56,.78) 56%,rgba(6,48,56,.86) 100%)}
+  .hero-in{padding:210px 0 84px}
+  .hero-txt{width:100%}
+  .waves{height:64px}
+  .stats{grid-template-columns:1fr 1fr;gap:22px 0}
+  .stats div{padding:2px 16px}
+  .houses,.spots{grid-template-columns:1fr}
+  .spot img{height:auto;aspect-ratio:3/2}
+}
+@media(max-width:560px){
+  .services,.grid2{grid-template-columns:1fr}
+  .house .body{padding:22px 20px 26px}
+  form{padding:24px 18px}
+  .types{grid-template-columns:1fr}
+  .hero .btn{flex:1;padding-inline:12px}
+  th,td{padding-right:12px;font-size:.93rem}
+  tbody th{width:21%}
+  .contact{padding:90px 0 110px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .petal{display:none}
+  .js .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="flower" viewBox="-32 -32 64 64"><g fill="#d9433f"><ellipse cy="-16" rx="11" ry="15"/><ellipse cy="-16" rx="11" ry="15" transform="rotate(72)"/><ellipse cy="-16" rx="11" ry="15" transform="rotate(144)"/><ellipse cy="-16" rx="11" ry="15" transform="rotate(216)"/><ellipse cy="-16" rx="11" ry="15" transform="rotate(288)"/></g><circle r="6" fill="#f2c14e"/></symbol>
+  <symbol id="petal" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1c7 4 10 10 7 16-2 4-5 6-7 6s-5-2-7-6C2 11 5 5 12 1z"/></symbol>
+  <symbol id="wave" viewBox="0 0 2400 100" preserveAspectRatio="none"><path fill="currentColor" d="M0 50C200 5 400 5 600 50S1000 95 1200 50 1600 5 1800 50 2200 95 2400 50V100H0z"/></symbol>
+</svg>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#top"><svg aria-hidden="true"><use href="#flower"/></svg>沖繩旅行家 Mr.Lin</a>
+    <span class="badge">官網預覽 Demo</span>
+    <nav aria-label="頁面導覽">
+      <a href="#houses">包棟民宿</a><a href="#charter">包車・租車</a><a href="#spots">周邊景點</a><a href="#inquiry">詢問表單</a><a href="#faq">常見問題</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="hero" id="top">
+  <picture>
+    <source media="(max-width:820px)" srcset="assets/hero-m.jpg">
+    <img src="assets/hero.jpg" width="2000" height="1273" alt="空拍沖繩海岸：綠色岬角環抱小沙灘，淺海珊瑚礁透著藍綠色" fetchpriority="high">
+  </picture>
+  <svg class="petal" aria-hidden="true" style="--x:8%;--s:18px;--c:#e0567a;--t:15s;--d:-2s"><use href="#petal"/></svg>
+  <svg class="petal" aria-hidden="true" style="--x:27%;--s:13px;--c:#f08fa6;--t:19s;--d:-11s"><use href="#petal"/></svg>
+  <svg class="petal" aria-hidden="true" style="--x:46%;--s:20px;--c:#d9433f;--t:17s;--d:-7s"><use href="#petal"/></svg>
+  <svg class="petal" aria-hidden="true" style="--x:66%;--s:14px;--c:#e0567a;--t:21s;--d:-16s"><use href="#petal"/></svg>
+  <svg class="petal" aria-hidden="true" style="--x:88%;--s:17px;--c:#f08fa6;--t:16s;--d:-5s"><use href="#petal"/></svg>
+  <div class="wrap hero-in">
+    <div class="hero-txt">
+      <p class="kicker">定居沖繩 22 年的沖繩島民</p>
+      <h1><span>住進沖繩南部，</span><br><span>像島民一樣旅行</span></h1>
+      <p class="lead">我是 Mr.Lin，沖繩南部包棟民宿房東，也是包車司導。兩棟可住 1–12 人的獨棟民宿，加上 12 年包車團隊與租車服務，住宿、交通、行程一次搞定。</p>
+      <div class="row">
+        <a class="btn btn-red" href="#houses">看兩棟民宿</a>
+        <a class="btn btn-light" href="#inquiry">訂房／包車詢問</a>
+      </div>
+    </div>
+  </div>
+  <div class="waves" aria-hidden="true"><svg><use href="#wave"/></svg><svg><use href="#wave"/></svg><svg><use href="#wave"/></svg></div>
+</div>
+
+<div class="wrap stats">
+  <div><b><i data-n="22" style="font-style:normal">22</i> 年</b><span>定居沖繩</span></div>
+  <div><b>2 棟</b><span>南部包棟民宿</span></div>
+  <div><b>1–<i data-n="12" style="font-style:normal">12</i> 人</b><span>獨棟入住人數</span></div>
+  <div><b><i data-n="12" style="font-style:normal">12</i> 年</b><span>包車團隊經驗</span></div>
+</div>
+
+<section id="houses">
+  <div class="wrap">
+    <h2 class="rv"><span>兩棟包棟民宿，</span><span>各有各的好</span></h2>
+    <p class="sub rv">都在沖繩南部，兩層獨棟、最多可住 12 人、附 3 個停車位。家族旅遊、朋友包棟、親子出遊，都不用跟陌生人共用空間。</p>
+    <div class="houses">
+      <article class="house rv">
+        <div class="ph"><img src="assets/house-minami.jpg" width="1200" height="845" loading="lazy" alt="鋪著榻榻米、有障子門與暖桌的日式和室"><small>室內示意照片</small></div>
+        <div class="body">
+          <div><h3 lang="ja">お宿南の風</h3><p class="tagline">緊鄰那霸，交通最方便</p></div>
+          <p class="desc">緊鄰那霸市，開車 10 分鐘到那霸機場、5 分鐘上高速公路入口，南下北上都順。床品使用無印良品，睡得舒服是基本。</p>
+          <dl class="spec">
+            <div><dt>房型</dt><dd>兩層獨棟包棟</dd></div><div><dt>入住</dt><dd>1–12 人</dd></div>
+            <div><dt>停車</dt><dd>3 台</dd></div><div><dt>便利商店</dt><dd>徒步 7 分鐘 Lawson</dd></div>
+            <div><dt>機場</dt><dd>開車約 10 分鐘</dd></div><div><dt>高速入口</dt><dd>開車約 5 分鐘</dd></div>
+          </dl>
+          <p class="near"><b>周邊</b>　DMM 水族館、iias 商場、Outlet、唐吉柯德、瀨長島、豊崎海灘</p>
+          <a class="btn btn-sea" href="#inquiry" data-pick="お宿南の風">詢問這棟</a>
+        </div>
+      </article>
+      <article class="house rv" style="--dl:.12s">
+        <div class="ph"><img src="assets/house-seatime.jpg" width="1200" height="845" loading="lazy" alt="沖繩清澈的淺海，黑色礁石散落在海面上"><small>海景示意照片</small></div>
+        <div class="body">
+          <div><h3>Sea time 1-B</h3><p class="tagline">港灣面海，門口就是治癒海景</p></div>
+          <p class="desc">位於沖繩南部港灣，面朝大海，民宿門口就擁有超治癒海景，同時也是當地的釣魚聖地。周邊是生活區，日常採買超級方便。</p>
+          <dl class="spec">
+            <div><dt>房型</dt><dd>兩層獨棟包棟</dd></div><div><dt>入住</dt><dd>最多 12 人</dd></div>
+            <div><dt>房間</dt><dd>4 個房間</dd></div><div><dt>衛浴</dt><dd>2 間獨立浴室、2 間洗手間</dd></div>
+            <div><dt>停車</dt><dd>3 個停車位</dd></div><div><dt>便利商店</dt><dd>徒步可達全家</dd></div>
+          </dl>
+          <p class="near"><b>周邊</b>　釣魚聖地、那霸機場、DMM 水族館、iias 商場、Outlet、唐吉柯德。家居設備齊全。</p>
+          <a class="btn btn-sea" href="#inquiry" data-pick="Sea time 1-B">詢問這棟</a>
+        </div>
+      </article>
+    </div>
+    <div class="compare rv">
+      <h3>兩棟怎麼選？</h3>
+      <table>
+        <thead><tr><td></td><th scope="col" lang="ja">お宿南の風</th><th scope="col">Sea time 1-B</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">適合誰</th><td>行程排滿、想離那霸近一點的人</td><td>想放慢步調、看海釣魚的人</td></tr>
+          <tr><th scope="row">位置</th><td>緊鄰那霸，機場開車 10 分鐘</td><td>沖繩南部港灣，面朝大海</td></tr>
+          <tr><th scope="row">亮點</th><td>無印良品床品、高速入口 5 分鐘</td><td>門口海景、4 房間、雙浴室雙洗手間</td></tr>
+          <tr><th scope="row">便利商店</th><td>徒步 7 分鐘 Lawson</td><td>徒步可達全家便利商店</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">民宿照片為示意圖，正式版將換上兩棟民宿的實拍照片；房價將於正式版公布，也歡迎先私訊詢問。</p>
+  </div>
+</section>
+
+<section id="charter" class="charter">
+  <div class="charter-in">
+    <div class="charter-ph"><img src="assets/road.jpg" width="1600" height="1067" loading="lazy" alt="沿著藍色海岸線延伸的公路"><small>示意照片</small></div>
+    <div class="charter-txt">
+      <h2 class="rv"><span>包車司導與租車，</span><span>交通交給在地人</span></h2>
+      <p class="sub rv">定居沖繩 22 年，哪裡好玩、哪裡好吃、哪條路不塞車，都是日常。包車團隊有 12 年經驗。</p>
+      <div class="drive" aria-hidden="true"><div class="lane">
+        <svg class="van" viewBox="0 0 92 46"><g class="bd"><path d="M5 37V14q0-7 7-7h44q6 0 10 5l9 11 9 3q5 2 5 7v4z" fill="#fffdf8"/><path d="M5 26h83q1 2 1 5v6H5z" fill="#12828a"/><path d="M12 12h13v11H12zM29 12h13v11H29zM46 12h9q4 0 6 3l6 8H46z" fill="#9fd6d6"/><circle cx="86" cy="31" r="2.4" fill="#f2c14e"/></g><g class="w"><circle cx="23" cy="37" r="7.5" fill="#18302a"/><path d="M23 33v8M19 37h8" stroke="#f4f1e2" stroke-width="2"/></g><g class="w"><circle cx="69" cy="37" r="7.5" fill="#18302a"/><path d="M69 33v8M65 37h8" stroke="#f4f1e2" stroke-width="2"/></g></svg>
+      </div></div>
+      <div class="services">
+        <article class="rv"><h3>包車司導</h3><p>不用自己開車、不用查路線，司導帶你跑行程，還能順路推薦在地人才知道的店。</p><ul><li>12 年包車團隊經驗</li><li>服務範圍與行程安排請私訊確認</li><li>可與民宿入住一起詢問</li></ul></article>
+        <article class="rv" style="--dl:.12s"><h3>租車</h3><p>想自己開車自由跑，也提供租車服務。住包棟民宿有 3 個停車位，停車完全不用煩惱。</p><ul><li>可與民宿入住一起詢問</li><li>民宿附 3 個停車位</li><li>車型、價格與取還車方式請私訊詢問</li></ul></article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="spots">
+  <div class="wrap">
+    <h2 class="rv"><span>住南部，</span><span>這些都順路</span></h2>
+    <p class="sub rv">兩棟民宿都在沖繩南部熱區，機場、水族館、商場、海灘都在短程車程內，第一天抵達和最後一天離開都不浪費。</p>
+    <div class="spots">
+      <figure class="spot rv"><div class="ph"><img src="assets/senaga.jpg" width="1200" height="800" loading="lazy" alt="空拍瀨長島 Umikaji Terrace，白色建築沿著海邊山坡層層排列"></div><figcaption><b>瀨長島 Umikaji Terrace</b>白色小屋配海景，看飛機起降、吃鬆餅喝咖啡</figcaption></figure>
+      <figure class="spot rv" style="--dl:.12s"><div class="ph"><img src="assets/aquarium.jpg" width="1200" height="800" loading="lazy" alt="兩個人站在大型水槽前看魚群的剪影"><small>水族館示意照片</small></div><figcaption><b lang="ja">DMM かりゆし水族館</b>在 iias 商場旁，親子行程首選，雨天也不怕</figcaption></figure>
+    </div>
+    <ul class="more rv" aria-label="更多周邊景點"><li>iias 沖繩豊崎商場</li><li>Outlet 購物中心</li><li>唐吉柯德</li><li>豊崎海灘</li><li>那霸機場</li></ul>
+  </div>
+</section>
+
+<section id="inquiry" class="ask">
+  <div class="wrap ask-in">
+    <div>
+      <h2 class="rv"><span>訂房／包車</span><span>詢問表單</span></h2>
+      <p class="sub rv">先填好日期與人數，產生詢問摘要後複製下來，貼到 Threads 私訊給 Mr.Lin 就能快速確認空房與報價。</p>
+      <div class="ask-ph rv"><img src="assets/hibiscus.jpg" width="1200" height="797" loading="lazy" alt="盛開的橘紅色扶桑花"></div>
+    </div>
+    <form id="inquiryForm" novalidate>
+      <fieldset><legend>想詢問什麼？</legend>
+        <div class="types">
+          <label><input type="radio" name="type" value="お宿南の風（包棟民宿）" checked><span lang="ja">お宿南の風</span></label>
+          <label><input type="radio" name="type" value="Sea time 1-B（包棟民宿）"><span>Sea time 1-B</span></label>
+          <label><input type="radio" name="type" value="包車司導／租車"><span>包車・租車</span></label>
+        </div>
+      </fieldset>
+      <div class="grid2">
+        <div class="field"><label for="checkin">入住／用車日期</label><input type="date" id="checkin" required aria-describedby="formError"></div>
+        <div class="field"><label for="checkout">退房／結束日期</label><input type="date" id="checkout" required aria-describedby="formError"></div>
+        <div class="field"><label for="people">人數</label><select id="people"><option>1 人</option><option>2 人</option><option>3 人</option><option>4 人</option><option selected>5 人</option><option>6 人</option><option>7 人</option><option>8 人</option><option>9 人</option><option>10 人</option><option>11 人</option><option>12 人</option><option>12 人以上</option></select></div>
+        <div class="field"><label for="name">稱呼</label><input type="text" id="name" placeholder="例如：王小姐" autocomplete="name"></div>
+      </div>
+      <div class="field"><label for="note">其他需求（選填）</label><textarea id="note" placeholder="例如：有小朋友、想順便詢問包車…"></textarea></div>
+      <button type="submit" class="btn btn-red">產生詢問摘要</button>
+      <p class="error" id="formError" role="alert"></p>
+      <p class="note">這是官網預覽 Demo，表單不會真的送出；正式版可串接 LINE 或 Email 直接收單。</p>
+      <div class="summary" id="summary" hidden>
+        <h3>你的詢問摘要</h3>
+        <pre id="summaryText"></pre>
+        <div class="row"><button type="button" class="btn btn-sea" id="copyBtn">複製摘要</button><a class="btn btn-red" href="https://www.threads.com/@okinawa_mr.lin" target="_blank" rel="noopener">去 Threads 私訊 Mr.Lin</a></div>
+        <p class="note" id="copyMsg" role="status"></p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap faq">
+    <div><h2 class="rv">常見問題</h2><p class="sub rv">先看這裡，找不到答案再私訊 Mr.Lin。</p></div>
+    <div class="rv">
+      <details><summary>兩棟民宿最多可以住幾個人？</summary><p>兩棟都是兩層獨棟包棟，最多可住 12 人，附 3 個停車位。Sea time 1-B 有 4 個房間、2 間獨立浴室和 2 間洗手間，多人入住也不用搶廁所。</p></details>
+      <details><summary>民宿離機場遠嗎？</summary><p>お宿南の風緊鄰那霸，開車約 10 分鐘到那霸機場、5 分鐘到高速公路入口；Sea time 1-B 位於沖繩南部港灣，往機場、DMM 水族館、iias 商場、Outlet、唐吉柯德都很方便。</p></details>
+      <details><summary>附近買東西方便嗎？</summary><p>方便。お宿南の風徒步 7 分鐘有 Lawson；Sea time 1-B 周邊是生活區，徒步可達全家便利商店，日常採買沒問題。</p></details>
+      <details><summary>可以只包車、不住民宿嗎？</summary><p>可以。包車司導由 12 年經驗的團隊服務，也有租車可選，住宿與交通可以分開詢問、也可以一起安排。</p></details>
+      <details><summary>房價和包車價格怎麼算？</summary><p>價格依日期與人數不同，正式版官網會公布價目；現在請先用上方表單產生摘要，私訊 Mr.Lin 詢問最準確。</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="contact">
+  <img src="assets/water.jpg" width="1800" height="1200" loading="lazy" alt="">
+  <div class="wrap">
+    <h2 class="rv"><span>沖繩的事，</span><span>問島民最快</span></h2>
+    <p class="rv">定居沖繩 22 年，民宿、包車、租車、旅遊資訊都在這裡。追蹤 Threads 看最新空房與沖繩日常，或直接私訊詢問。</p>
+    <a class="btn btn-light" href="https://www.threads.com/@okinawa_mr.lin" target="_blank" rel="noopener">Threads @okinawa_mr.lin</a>
+    <p class="todo">電話與 LINE 官方帳號將於正式版補上。</p>
+  </div>
+</section>
+</main>
+
+<svg class="eaves" width="100%" height="44" aria-hidden="true"><defs><pattern id="kawara" width="48" height="44" patternUnits="userSpaceOnUse"><path d="M0 22h48v22H0z" fill="#b84a2a"/><path d="M0 26q24 16 48 0v7q-24 16-48 0z" fill="#943719"/><path d="M-15 21a15 15 0 0 1 30 0a15 15 0 0 1-30 0zM33 21a15 15 0 0 1 30 0a15 15 0 0 1-30 0z" fill="#fff8ea"/><circle cy="21" r="11.5" fill="#cb5a36"/><circle cx="48" cy="21" r="11.5" fill="#cb5a36"/><circle cy="21" r="4" fill="#943719"/><circle cx="48" cy="21" r="4" fill="#943719"/></pattern></defs><rect width="100%" height="44" fill="url(#kawara)"/></svg>
+<footer><div class="wrap"><p>沖繩旅行家 Mr.Lin｜沖繩南部包棟民宿・包車司導・租車</p><p>本頁為官網預覽 Demo，照片為示意圖，內容以正式版為準。</p></div></footer>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+
+  // 捲動進場與數字跳動
+  function count(el){
+    var n=+el.dataset.n,t0=performance.now();
+    (function step(t){
+      var k=Math.min(Math.max((t-t0)/1300,0),1);
+      el.textContent=Math.round(n*(1-Math.pow(1-k,3)));
+      if(k<1)requestAnimationFrame(step);
+    })(t0);
+  }
+  var items=document.querySelectorAll(".rv,[data-n]");
+  if("IntersectionObserver" in window&&!calm){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(!e.isIntersecting)return;
+        io.unobserve(e.target);
+        if(e.target.dataset.n)count(e.target);else e.target.classList.add("in");
+      });
+    },{threshold:.12});
+    items.forEach(function(el){io.observe(el)});
+  }else items.forEach(function(el){el.classList.add("in")});
+
+  // 「詢問這棟」自動帶入類型
+  document.querySelectorAll("[data-pick]").forEach(function(a){
+    a.addEventListener("click",function(){
+      document.querySelectorAll('input[name="type"]').forEach(function(r){
+        if(r.value.indexOf(a.dataset.pick)===0)r.checked=true;
+      });
+    });
+  });
+
+  var checkin=$("checkin"),checkout=$("checkout"),error=$("formError"),summary=$("summary"),text=$("summaryText"),msg=$("copyMsg");
+  checkin.addEventListener("change",function(){checkout.min=checkin.value});
+  function fail(m,el){error.textContent=m;summary.hidden=true;el.focus()}
+
+  $("inquiryForm").addEventListener("submit",function(e){
+    e.preventDefault();
+    error.textContent="";
+    var type=document.querySelector('input[name="type"]:checked').value,charter=type.indexOf("包車")===0;
+    if(!checkin.value||!checkout.value)return fail("請先選擇日期，再產生詢問摘要。",checkin.value?checkout:checkin);
+    var nights=Math.round((new Date(checkout.value)-new Date(checkin.value))/864e5);
+    if(nights<0)return fail("結束日期不能早於開始日期，請再確認一下。",checkout);
+    if(!charter&&nights===0)return fail("住宿至少一晚，請把退房日期改到入住隔天之後。",checkout);
+    var d=function(v){return v.replace(/-/g,"/")},name=$("name").value.trim(),note=$("note").value.trim();
+    var lines=["你好 Mr.Lin，我想詢問：","・項目："+type,"・日期："+d(checkin.value)+" ～ "+d(checkout.value)+(charter?"":"（"+nights+" 晚）"),"・人數："+$("people").value];
+    if(name)lines.push("・稱呼："+name);
+    if(note)lines.push("・其他需求："+note);
+    lines.push("請問還有"+(charter?"空檔":"空房")+"嗎？價格多少呢？謝謝！");
+    text.textContent=lines.join("\n");
+    msg.textContent="";
+    summary.hidden=false;
+    summary.scrollIntoView({behavior:calm?"auto":"smooth",block:"nearest"});
+  });
+
+  $("copyBtn").addEventListener("click",function(){
+    function ok(){msg.textContent="已複製！貼到 Threads 私訊傳給 Mr.Lin 就可以了。"}
+    function no(){msg.textContent="複製失敗，請長按上方文字手動複製。"}
+    if(navigator.clipboard)navigator.clipboard.writeText(text.textContent).then(ok,no);else no();
+  });
+})();
+</script>
+</body>
+</html>
