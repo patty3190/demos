@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#2a0708">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23a4161a' stroke='%23e9c46a' stroke-width='4'/%3E%3Ctext x='32' y='43' font-size='32' font-weight='900' text-anchor='middle' font-family='serif' fill='%23ffe9b8'%3E啾%3C/text%3E%3C/svg%3E">
+<title>啾啾泰 Chu Chu Thai｜泰式船麵專門・新竹金山街（官網預覽 Demo）</title>
+<meta name="description" content="新竹金山街泰式船麵專門。親赴曼谷、清邁深度採樣，船麵份量全面升級、不加價。營業 11:00–21:00，歡迎竹科公司午餐團訂。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="啾啾泰 Chu Chu Thai｜泰式船麵專門">
+<meta property="og:description" content="一場講了多年的泰國夢，正式開張。新竹金山街・泰式船麵專門。">
+<meta property="og:image" content="https://patty3190.github.io/demos/chuchuthai/assets/boat.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/boat.jpg">
+<script>document.documentElement.classList.add("js")</script>
+<style>
+:root{
+  --red:#a4161a; --red2:#7f1d1d; --wine:#2a0708; --wine2:#3f0c0e;
+  --gold:#c99700; --gold2:#e9c46a; --pale:#ffe9b8;
+  --ink:#2b2118; --mut:#6f5f50; --bg:#fffaf2; --card:#fffdf9; --line:#ead6b4; --soft:#fdf0dc;
+  /* 燙金漸層：頭尾同色，移動時可無縫循環。foil 用在深底，foil-deep 用在米白底 */
+  --foil:linear-gradient(100deg,#c58a2c 0%,#e9c46a 14%,#fff6d6 25%,#edc767 37%,#b67c22 53%,#dfb04e 67%,#fdeab0 80%,#d39a38 91%,#c58a2c 100%);
+  --foil-deep:linear-gradient(100deg,#8f5d08 0%,#b98010 18%,#dba92f 28%,#b07708 40%,#875604 58%,#b57c0d 74%,#d6a42c 84%,#a26c08 93%,#8f5d08 100%);
+  --serif:"Noto Serif TC",serif; --sans:"Noto Sans TC",system-ui,sans-serif;
+  --safe:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased;padding-bottom:calc(84px + var(--safe))}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:900;line-height:1.3;margin:0;text-wrap:balance}
+p{margin:0}
+button,input,select,textarea{font-family:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:20px}
+
+/* ---------- 燙金元件 ---------- */
+.foil,.foil-deep{background:var(--foil) 0 0/200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:foil 10s linear infinite}
+.foil-deep{background-image:var(--foil-deep)}
+@keyframes foil{to{background-position:-200% 0}}
+.edge{position:relative}
+.edge::before{content:"";position:absolute;inset:0;z-index:2;border-radius:inherit;padding:1.5px;background:var(--foil);pointer-events:none;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.rule{height:2px;background:var(--foil)}
+.orn{display:flex;align-items:center;gap:14px;margin:0 0 18px;width:min(230px,60%)}
+.orn::after{content:"";height:1px;flex:1;background:var(--foil)}
+.orn svg{width:46px;height:24px;flex:none}
+
+/* ---------- 頁首 ---------- */
+.demo-bar{background:#1c0b08;color:#f3d9a4;text-align:center;font-size:.82rem;padding:8px 14px}
+.demo-bar b{color:#fff}
+header{position:sticky;top:0;z-index:20;background:rgba(255,250,242,.95);backdrop-filter:blur(10px)}
+.progress{position:absolute;inset:auto 0 0;height:2px;background:var(--line)}
+.progress i{display:block;height:100%;background:var(--foil-deep);transform:scaleX(0);transform-origin:left}
+.nav{display:flex;align-items:center;gap:14px;padding-block:10px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;text-decoration:none;flex:none;line-height:1.35}
+.mark{position:relative;flex:none;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#c5282c,var(--red) 55%,#7c0f12);display:grid;place-items:center;font-family:var(--serif);font-size:1.2rem}
+.logo small{display:block;font-weight:500;color:var(--mut);font-size:.7rem;letter-spacing:.14em;white-space:nowrap}
+.nav nav{margin-left:auto;display:flex;align-items:center;gap:4px}
+.nav nav a:not(.btn){position:relative;text-decoration:none;font-weight:700;font-size:.94rem;padding:10px 11px;white-space:nowrap}
+.nav nav a:not(.btn)::after{content:"";position:absolute;left:11px;right:11px;bottom:5px;height:2px;background:var(--foil-deep);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.nav nav a:hover::after{transform:none}
+.nav .btn{min-height:42px;padding:8px 18px;font-size:.92rem;margin-left:6px}
+@media(max-width:819px){.nav nav a:not(.btn){display:none}}
+
+/* ---------- 按鈕 ---------- */
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 24px;border-radius:999px;font-weight:900;font-size:1rem;text-decoration:none;border:0;cursor:pointer;white-space:nowrap;transition:transform .18s,background-position .7s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:scale(.97)}
+.btn.gold{background:var(--foil) 0 0/200% 100%;color:#431f00;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -2px 1px rgba(110,62,4,.4),0 8px 22px rgba(120,60,0,.28)}
+.btn.gold:hover{background-position:-100% 0}
+.btn.red{background:linear-gradient(180deg,#b91d21,#8f1115);color:#fff3d6}
+.btn.ghost{color:#fff;background:rgba(42,7,8,.45)}
+.btn.line{color:var(--ink);background:transparent}
+
+/* ---------- 首屏 ---------- */
+.hero{position:relative;color:#fff;overflow:hidden;background:radial-gradient(90% 120% at 78% 45%,#6d1512 0%,var(--wine2) 45%,var(--wine) 80%)}
+.hero-photo{position:absolute;inset:0 0 0 auto;width:min(66%,1080px);-webkit-mask:linear-gradient(90deg,transparent 4%,rgba(0,0,0,.3) 24%,#000 50%);mask:linear-gradient(90deg,transparent 4%,rgba(0,0,0,.3) 24%,#000 50%)}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 56%;transform-origin:55% 60%;animation:settle 9s cubic-bezier(.2,.7,.2,1) both}
+@keyframes settle{from{transform:scale(1.1)}}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:4px;background:var(--foil) 0 0/200% 100%;animation:foil 10s linear infinite;z-index:3}
+#dust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.steam{position:absolute;inset:0;pointer-events:none}
+.steam i{position:absolute;bottom:38%;width:110px;height:270px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,244,226,.46),transparent);opacity:0;animation:steam 7s ease-in-out infinite}
+.steam i:nth-child(1){left:42%}.steam i:nth-child(2){left:56%;animation-delay:-2.4s;width:140px}.steam i:nth-child(3){left:69%;animation-delay:-4.7s}
+@keyframes steam{0%{opacity:0;transform:translate(0,70px) scale(.7,.6)}35%{opacity:1}100%{opacity:0;transform:translate(26px,-130px) scale(1.5,1.25)}}
+.hero-in{position:relative;z-index:2;padding-block:84px 88px}
+.hero-in>*{max-width:560px}
+.pill{display:inline-block;border-radius:999px;padding:5px 16px;font-size:.88rem;font-weight:700;color:var(--pale);background:rgba(42,7,8,.6)}
+.hero h1{font-size:clamp(2.35rem,5.4vw,4.1rem);line-height:1.2;margin:20px 0 14px;max-width:none;text-shadow:0 3px 22px rgba(30,0,0,.65)}
+.hero h1 .foil{text-shadow:none;font-size:1.28em;line-height:1.1;display:inline-block}
+.hero .lead{font-size:1.08rem;color:#ffeedd;margin-bottom:28px;text-shadow:0 1px 10px rgba(30,0,0,.8)}
+.facts{display:flex;flex-wrap:wrap;gap:6px 0;margin-top:32px;font-size:.94rem;font-weight:700;color:var(--pale)}
+.facts span+span{border-left:1px solid rgba(233,196,106,.6);margin-left:14px;padding-left:14px}
+.caption{font-size:.82rem;color:var(--mut);margin-top:12px}
+.hero .caption{color:#e8d5b5}
+@media(min-width:820px){.hero .lead{max-width:min(500px,48vw)}}
+@media(max-width:819px){
+  .hero-photo{position:relative;inset:auto;width:100%;height:min(88vw,430px);-webkit-mask:linear-gradient(#000 60%,transparent);mask:linear-gradient(#000 60%,transparent)}
+  .hero-photo img{object-position:50% 52%}
+  .hero-in{padding-block:0 40px;margin-top:-58px}
+  .hero .btn{flex:1}
+  .facts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .facts span+span{border:0;margin:0;padding:0}
+}
+
+/* ---------- 區塊 ---------- */
+section{padding-block:84px}
+h2{font-size:clamp(1.65rem,4.6vw,2.6rem)}
+.sub{color:var(--mut);margin:12px 0 34px;max-width:640px}
+.dark{background:radial-gradient(70% 60% at 50% 0,#64120f,transparent),linear-gradient(#470d0f,var(--wine));color:#fff5e4}
+.dark .sub,.dark .caption{color:#e6cba8}
+@media(max-width:819px){section{padding-block:60px}}
+
+/* 船麵故事：泰式拱窗 */
+.story{display:grid;gap:36px}
+@media(min-width:820px){.story{grid-template-columns:.86fr 1.14fr;gap:60px;align-items:center}}
+.story figure{margin:0;max-width:440px;width:100%;justify-self:center}
+.arch{padding:12px;border-radius:999px 999px 22px 22px;background:linear-gradient(160deg,#8f1418,#5b0c0f);box-shadow:0 26px 50px rgba(95,20,10,.28)}
+.arch div{overflow:hidden;border-radius:999px 999px 14px 14px;aspect-ratio:4/5}
+.arch img{width:100%;height:100%;object-fit:cover;object-position:46% 60%;transform:scale(1.18);transition:transform 1.4s}
+.arch:hover img{transform:scale(1.26)}
+.story figcaption{text-align:center}
+.quote{font-size:1.06rem;margin-bottom:12px}
+.points{margin:0;padding:0;list-style:none}
+.points li{padding:18px 0;border-top:1px solid var(--line)}
+.points b{display:block;font-family:var(--serif);font-weight:900;font-size:1.18rem;margin-bottom:2px}
+.points span{color:var(--mut)}
+@media(min-width:560px){.points.two-col{display:grid;grid-template-columns:1fr 1fr;column-gap:28px}}
+
+/* ---------- 菜單 ---------- */
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
+.tabs button{position:relative;min-height:46px;padding:10px 24px;border-radius:999px;border:1px solid rgba(233,196,106,.5);background:transparent;color:var(--pale);font-weight:700;cursor:pointer;font-size:1rem;transition:border-color .2s}
+.tabs button:hover{border-color:var(--gold2)}
+.tabs button[aria-pressed=true]{background:var(--foil);color:#431f00;border-color:transparent}
+.menu{display:grid;gap:20px}
+.dish{border-radius:18px;overflow:hidden;background:#33090b;display:flex;flex-direction:column;box-shadow:0 14px 34px rgba(15,0,0,.35)}
+.dish.pop{animation:rise .55s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*60ms)}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+.pic{position:relative;overflow:hidden;aspect-ratio:4/3;background:radial-gradient(circle at 50% 45%,#a4161a,#5d0d10)}
+.pic img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.pic::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 40%,rgba(255,240,195,.42) 50%,transparent 60%);transform:translateX(-101%)}
+.dish:hover .pic img{transform:scale(1.07)}
+.dish:hover .pic::after{transform:translateX(101%);transition:transform .95s}
+.pic svg{position:absolute;inset:0;margin:auto;width:62%;height:86%}
+.body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.tag{color:var(--gold2);font-size:.88rem;font-weight:700}
+.dish h3{font-size:1.25rem;color:#fff8ea}
+.dish p{color:#e6cba8;font-size:.95rem;flex:1}
+.price{color:var(--gold2);font-size:.88rem;margin-top:4px}
+@media(min-width:620px){.menu{grid-template-columns:1fr 1fr}.menu.all .dish:first-child,.menu.all .dish:last-child{grid-column:span 2}.menu.all .dish:last-child .pic{aspect-ratio:21/9}}
+@media(min-width:960px){
+  .menu{grid-template-columns:repeat(3,1fr)}
+  .menu.all .dish:last-child{grid-column:auto}.menu.all .dish:last-child .pic{aspect-ratio:4/3}
+  .menu.all .dish:first-child{grid-row:span 2}
+  .menu.all .dish:nth-child(-n+3) .pic{flex:1;aspect-ratio:auto;min-height:260px}
+  .menu.all .dish:nth-child(-n+3) .body{flex:none}
+  .menu.all .dish:first-child .body{padding:24px 28px 28px}
+  .menu.all .dish:first-child h3{font-size:1.9rem}
+  .menu.all .dish:first-child p{font-size:1.04rem}
+}
+
+@media(max-width:480px){.tabs{gap:8px}.tabs button{flex:1;padding-inline:8px}}
+
+/* ---------- 預訂 ---------- */
+.panel{background:var(--card);border-radius:22px;padding:28px;box-shadow:0 18px 44px rgba(120,70,10,.1)}
+@media(max-width:560px){.panel{padding:20px 16px}}
+@media(min-width:900px){.order-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:36px}}
+.qty-row{display:flex;align-items:center;gap:14px;padding:10px 0;border-bottom:1px solid var(--line)}
+.thumb{flex:none;width:58px;height:58px;border-radius:50%;overflow:hidden;background:radial-gradient(circle,#a4161a,#5d0d10);display:grid;place-items:center}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb svg{width:40px;height:40px}
+.qty-row .nm{flex:1;font-weight:700;line-height:1.45}
+.stepper{display:flex;align-items:center;gap:4px}
+.stepper button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--gold);background:var(--soft);color:var(--ink);font-size:1.2rem;font-weight:900;cursor:pointer;transition:transform .15s,background .2s}
+.stepper button:hover{background:var(--gold2)}
+.stepper button:active{transform:scale(.88)}
+.stepper output{min-width:30px;text-align:center;font-weight:900;font-size:1.1rem}
+.bump{animation:bump .32s}
+@keyframes bump{40%{transform:scale(1.18)}}
+label.f,.f{display:block;font-weight:700;margin:16px 0 6px;font-size:.95rem}
+input,select,textarea{width:100%;min-width:0;min-height:50px;padding:11px 13px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font-size:1rem}
+input:focus,select:focus,textarea:focus{border-color:var(--gold)}
+::placeholder{color:#8a7966}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.two>div{min-width:0}
+.summary{background:var(--soft);border-radius:16px;padding:18px;white-space:pre-wrap;overflow-wrap:anywhere;min-height:140px}
+.total{font-family:var(--serif);font-weight:900;font-size:1.25rem;margin:14px 0}
+.note{font-size:.88rem;color:var(--mut);margin-top:16px}
+@media(max-width:899px){.ticket{margin-top:26px}}
+@media(max-width:480px){.ticket .btn,.info .btn{width:100%}}
+
+/* ---------- 會員 ---------- */
+.member{display:grid;gap:36px}
+@media(min-width:820px){.member{grid-template-columns:1fr 1fr;gap:56px;align-items:center}}
+.card-demo{border-radius:24px;padding:28px;color:#fff;background:linear-gradient(135deg,#741317,#a4161a 55%,#b8481d);box-shadow:0 24px 50px rgba(127,29,29,.32);overflow:hidden}
+.brand{font-family:var(--serif);font-weight:900;font-size:1.5rem;width:fit-content}
+.brand small{display:block;font-family:var(--sans);font-weight:500;font-size:.76rem;letter-spacing:.14em}
+.stamps{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:22px 0}
+.stamp{aspect-ratio:1;border:1.5px dashed rgba(255,233,184,.6);border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-weight:900;font-size:1.1rem;color:rgba(255,233,184,.6)}
+.stamp.got{background:var(--foil);color:#7f1d1d;border-color:transparent;box-shadow:inset 0 1px 1px rgba(255,255,255,.8),inset 0 -2px 2px rgba(110,62,4,.45),0 4px 10px rgba(50,0,0,.3);rotate:-8deg}
+.stamp.new{animation:stamp .42s cubic-bezier(.2,1.4,.4,1)}
+@keyframes stamp{from{transform:scale(2.1);opacity:0}}
+
+.on-dark li{border-color:rgba(233,196,106,.35)}.on-dark b{color:var(--pale)}.on-dark span{color:#e6cba8}
+/* ---------- 資訊 ---------- */
+.info-sec{background:var(--soft)}
+.info{display:grid;gap:28px}
+@media(min-width:820px){.info{grid-template-columns:1fr 1fr;align-items:start}}
+.info dl{margin:0 0 20px}
+.info dl div{display:flex;gap:14px;padding:13px 0;border-bottom:1px solid var(--line)}
+.info dt{flex:0 0 76px;color:var(--red);font-weight:700}
+.info dd{margin:0}
+details{border-bottom:1px solid #dcc08c}
+summary{font-weight:700;font-size:1.05rem;cursor:pointer;padding:15px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:#94620a;font-size:1.4rem;line-height:1.2;transition:rotate .25s}
+details[open] summary::after{rotate:45deg}
+details p{padding:0 0 18px;color:var(--mut)}
+
+footer{background:var(--wine);color:#f0ddc0;padding:44px 0 48px}
+footer .wrap{display:grid;gap:12px}
+footer b{font-family:var(--serif);font-size:1.4rem;width:fit-content}
+footer a{color:var(--pale)}
+footer small{font-size:.86rem;color:#d3b892}
+
+.sticky-cta{position:fixed;inset:auto 12px calc(12px + var(--safe));z-index:30;display:flex;gap:10px}
+.sticky-cta{transition:transform .3s,visibility .3s}
+.js .sticky-cta:not(.show){transform:translateY(160%);visibility:hidden}
+.sticky-cta .btn{flex:1;box-shadow:0 10px 26px rgba(40,0,0,.35)}
+@media(min-width:820px){.sticky-cta{display:none}body{padding-bottom:0}}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:var(--wine);color:var(--pale);padding:12px 22px;border-radius:16px;font-weight:700;opacity:0;pointer-events:none;transition:.3s;z-index:40;width:max-content;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* 進場 */
+.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.js .reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d39a38"/><stop offset=".3" stop-color="#fff1c4"/><stop offset=".55" stop-color="#d9a640"/><stop offset=".8" stop-color="#fbe3a0"/><stop offset="1" stop-color="#c58a2c"/></linearGradient>
+    <linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8f5d08"/><stop offset=".45" stop-color="#dba92f"/><stop offset="1" stop-color="#8f5d08"/></linearGradient>
+  </defs>
+  <!-- 蓮花飾紋 -->
+  <symbol id="lotus" viewBox="0 0 46 24"><path d="M23 1c5 6 5 14 0 20c-5-6-5-14 0-20zM21 21C13 19 10 13 11 6c6 2 10 8 10 15zM25 21c8-2 11-8 10-15c-6 2-10 8-10 15zM19 22C11 23 4 19 1 13c7-1 14 3 18 9zM27 22c8 1 15-3 18-9c-7-1-14 3-18 9z"/></symbol>
+  <!-- 燙金線畫：清湯麵 -->
+  <symbol id="soup" viewBox="0 0 200 170"><g fill="none" stroke="url(#g)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M22 84h156c0 36-22 60-50 66H72c-28-6-50-30-50-66z"/><path d="M76 150v8h48v-8M36 104c40 9 88 9 128 0"/>
+    <path d="M50 28l126-18M52 40l126-10"/>
+    <path d="M78 38c-8 16 8 28 0 46M90 37c-8 16 8 28 0 47M102 36c-8 16 8 28 0 48M114 35c-8 16 8 28 0 49M126 34c-8 16 8 28 0 50"/>
+    <path d="M34 84c4-12 18-14 26-6M140 84c4-14 18-14 26 0"/></g></symbol>
+  <!-- 燙金線畫：椒麻雞飯 -->
+  <symbol id="chicken" viewBox="0 0 200 170"><g fill="none" stroke="url(#g)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 118h176c-6 22-26 32-50 32H62c-24 0-44-10-50-32z"/>
+    <path d="M24 118c2-32 20-48 42-48c16 0 28 8 35 20"/><path d="M46 92l5 5M62 82l5 5M60 102l5 5M80 94l4 5M40 108l5 2"/>
+    <path d="M88 118l10-44c2-6 16-6 18 0l-6 44M110 118l8-48c2-6 16-6 18 0l-4 48M132 118l6-44c2-6 16-6 18 0l-2 44M154 118l3-34c8-2 16 6 18 34"/>
+    <path d="M101 88l7 2M121 86l8 2M142 88l8 2"/><path d="M104 52c10-16 30-18 44-8c-14 12-30 16-44 8zM148 44l10-8"/><path d="M70 54c-8-9 8-14 0-26"/></g></symbol>
+</svg>
+
+<div class="demo-bar"><b>官網預覽 Demo</b>｜餐點照片為示意圖，正式上線將換上店家實拍與完整菜單價格</div>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top"><span class="mark edge"><span class="foil">啾</span></span><span>啾啾泰<small>CHU CHU THAI</small></span></a>
+    <nav aria-label="主選單">
+      <a href="#story">船麵故事</a><a href="#menu">菜單</a><a href="#order">午餐預訂</a><a href="#member">會員集點</a><a href="#info">店家資訊</a>
+      <a class="btn red edge" href="tel:+88635776677">打電話訂餐</a>
+    </nav>
+  </div>
+  <div class="progress"><i id="bar"></i></div>
+</header>
+
+<div class="hero" id="top">
+  <div class="hero-photo"><img src="assets/boat.jpg" width="1200" height="1500" alt="泰式船麵示意照片：深色湯頭、牛肉、貢丸與豆芽菜"><div class="steam" aria-hidden="true"><i></i><i></i><i></i></div></div>
+  <canvas id="dust" aria-hidden="true"></canvas>
+  <div class="wrap hero-in">
+    <span class="pill edge">新竹金山街・泰式船麵專門</span>
+    <h1>一場講了多年的<br><span class="foil">泰國夢</span>，正式開張</h1>
+    <p class="lead">親赴曼谷、清邁深度採樣，把最道地、穩定的泰味帶回新竹。船麵份量全面升級、不加價，竹科午餐不用再將就。</p>
+    <div class="btns">
+      <a class="btn gold" href="#order">公司午餐先預訂</a>
+      <a class="btn ghost edge" href="#menu">看菜單</a>
+    </div>
+    <div class="facts"><span>營業 11:00–21:00</span><span>均消約 NT$250</span><span>QR 掃碼點餐</span><span>支援 LINE Pay</span></div>
+  </div>
+</div>
+
+<main>
+<section id="story"><div class="wrap story">
+  <figure class="reveal">
+    <div class="arch edge"><div><img src="assets/boat.jpg" width="1200" height="1500" loading="lazy" alt="泰式船麵近照示意：牛肉、米粉與濃郁湯頭"></div></div>
+    <figcaption class="caption">示意照片，正式版換上店家實拍。</figcaption>
+  </figure>
+  <div class="reveal">
+    <div class="orn" aria-hidden="true"><svg fill="url(#gd)"><use href="#lotus"/></svg></div>
+    <h2>招牌船麵，<br><span class="foil-deep">從泰國街頭端上桌</span></h2>
+    <p class="sub" style="margin-bottom:20px">船麵是泰國最具代表性的庶民美食之一。啾啾泰專門做船麵，從湯頭到配料，一碗一碗認真。</p>
+    <p class="quote">開店前親赴曼谷、清邁深度採樣，再引進現代化科技設備，只為把最道地、穩定的泰味帶給每一位客人。</p>
+    <ul class="points two-col">
+      <li><b>份量升級不加價</b><span>船麵份量全面升級，價格不動，吃得飽才有力氣下午繼續拚。</span></li>
+      <li><b>曼谷・清邁採樣</b><span>親自走訪泰國兩大城市，把當地味道原樣帶回金山街。</span></li>
+      <li><b>現代化科技設備</b><span>用設備穩住品質，每一碗的味道都一致，不靠運氣。</span></li>
+      <li><b>掃碼點餐・LINE Pay</b><span>午休時間不浪費在排隊結帳。</span></li>
+    </ul>
+  </div>
+</div></section>
+
+<div class="rule"></div>
+<section id="menu" class="dark"><div class="wrap">
+  <div class="reveal">
+    <div class="orn" aria-hidden="true"><svg fill="url(#g)"><use href="#lotus"/></svg></div>
+    <h2>菜單<span class="foil">精選</span></h2>
+    <p class="sub">目前公開的招牌品項，均消約 NT$250。完整菜單與價格將於正式版官網補上。</p>
+    <div class="tabs" id="tabs" role="group" aria-label="菜單分類">
+      <button type="button" aria-pressed="true" data-cat="all">全部</button>
+      <button type="button" aria-pressed="false" data-cat="noodle">麵食</button>
+      <button type="button" aria-pressed="false" data-cat="rice">飯食</button>
+      <button type="button" aria-pressed="false" data-cat="drink">飲品</button>
+    </div>
+  </div>
+  <div class="menu all" id="menuGrid"></div>
+  <p class="caption">餐點照片皆為示意圖，正式版換上店家實拍。</p>
+</div></section>
+<div class="rule"></div>
+
+<section id="order"><div class="wrap">
+  <div class="reveal">
+    <div class="orn" aria-hidden="true"><svg fill="url(#gd)"><use href="#lotus"/></svg></div>
+    <h2>竹科午餐・<span class="foil-deep">公司團訂預訂</span></h2>
+    <p class="sub">午休只有一小時，不該花在排隊等餐。先選好品項與取餐時間，產生訂單摘要傳給店家，到店直接取餐。（預覽示範，摘要不會真的送出）</p>
+  </div>
+  <div class="panel edge reveal"><div class="order-grid">
+    <div>
+      <div id="qtyList"></div>
+      <div class="two">
+        <div><label class="f" for="date">取餐日期</label><input type="date" id="date"></div>
+        <div><label class="f" for="time">取餐時間</label><select id="time"><option>11:30</option><option selected>12:00</option><option>12:30</option><option>13:00</option><option>17:30</option><option>18:00</option><option>18:30</option><option>19:00</option></select></div>
+      </div>
+      <div class="two">
+        <div><label class="f" for="who">訂購人／公司</label><input id="who" autocomplete="name" placeholder="例：王小明"></div>
+        <div><label class="f" for="phone">聯絡電話</label><input id="phone" type="tel" autocomplete="tel" placeholder="09xx-xxx-xxx"></div>
+      </div>
+      <label class="f" for="memo">備註（辣度、不要香菜…）</label>
+      <textarea id="memo" rows="2" placeholder="例：船麵小辣、兩杯奶茶去冰"></textarea>
+    </div>
+    <div class="ticket">
+      <div class="f" style="margin-top:0">訂單摘要</div>
+      <div class="summary edge" id="summary" aria-live="polite"></div>
+      <p class="total" id="totalLine">共 0 份</p>
+      <div class="btns">
+        <button class="btn gold" id="copyBtn" type="button">複製摘要傳給店家</button>
+        <a class="btn line edge" href="tel:+88635776677">電話確認 03-5776677</a>
+      </div>
+      <p class="note">正式版可串接店家 LINE 官方帳號或線上付款，訂單直接進店家後台，不用再一通一通接電話抄單。</p>
+    </div>
+  </div></div>
+</div></section>
+
+<section id="member" class="dark"><div class="wrap">
+  <div class="reveal">
+    <div class="orn" aria-hidden="true"><svg fill="url(#g)"><use href="#lotus"/></svg></div>
+    <h2>會員集點，<span class="foil">吃麵也能集</span></h2>
+    <p class="sub">會員集點活動已經開跑。正式版官網可把集點卡放進手機，客人不用帶紙卡、店家不用蓋章。</p>
+  </div>
+  <div class="member reveal">
+    <div>
+      <div class="card-demo edge">
+        <div class="brand foil">啾啾泰會員卡<small>CHU CHU THAI MEMBER</small></div>
+        <div class="stamps" id="stamps" aria-hidden="true"></div>
+        <p id="stampText" aria-live="polite"></p>
+      </div>
+      <div class="btns" style="margin-top:22px">
+        <button class="btn gold" id="stampBtn" type="button">模擬消費集 1 點</button>
+        <button class="btn ghost edge" id="stampReset" type="button">重設</button>
+      </div>
+    </div>
+    <ul class="points on-dark">
+      <li><b>手機就是集點卡</b><span>掃碼即集點，不怕忘記帶卡、不怕弄丟。</span></li>
+      <li><b>回訪提醒</b><span>快集滿時主動提醒，把路過的客人變成常客。</span></li>
+      <li><b>公司團訂累積</b><span>團訂也能累積，竹科同事揪團更有動力。</span></li>
+      <li><b>規則依店家公告</b><span>集點與兌換規則以店內公告為準，正式版完整呈現。</span></li>
+    </ul>
+  </div>
+</div></section>
+
+<section id="info" class="info-sec"><div class="wrap">
+  <div class="reveal">
+    <div class="orn" aria-hidden="true"><svg fill="url(#gd)"><use href="#lotus"/></svg></div>
+    <h2>店家<span class="foil-deep">資訊</span></h2>
+    <p class="sub">就在金山街，竹科下班、午休都順路。</p>
+  </div>
+  <div class="info reveal">
+    <div class="panel edge">
+      <dl>
+        <div><dt>地址</dt><dd>新竹市東區金山九街 76 號 1 樓</dd></div>
+        <div><dt>電話</dt><dd><a href="tel:+88635776677">03-5776677</a></dd></div>
+        <div><dt>營業時間</dt><dd>11:00–21:00</dd></div>
+        <div><dt>均消</dt><dd>約 NT$250</dd></div>
+        <div><dt>點餐</dt><dd>店內 QR 掃碼點餐・支援 LINE Pay</dd></div>
+      </dl>
+      <div class="btns">
+        <a class="btn gold" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%95%BE%E5%95%BE%E6%B3%B0+%E6%96%B0%E7%AB%B9%E5%B8%82%E6%9D%B1%E5%8D%80%E9%87%91%E5%B1%B1%E4%B9%9D%E8%A1%9776%E8%99%9F">Google 地圖導航</a>
+        <a class="btn line edge" target="_blank" rel="noopener" href="https://www.threads.com/@chuchuthai2026">Threads 看最新消息</a>
+      </div>
+    </div>
+    <div>
+      <details open><summary>公司團訂要提前多久？</summary><p>建議提前一天或當天上午先傳訂單摘要給店家確認，取餐時間避開 12:00–12:30 尖峰會更順。正式版可設定店家自己的接單規則。</p></details>
+      <details><summary>可以調整辣度嗎？</summary><p>預訂時在備註欄寫明辣度與忌口即可，店家會依備註出餐。</p></details>
+      <details><summary>店內怎麼點餐付款？</summary><p>店內提供 QR 掃碼點餐，並支援 LINE Pay，結帳不用排隊等櫃檯。</p></details>
+      <details><summary>會員集點怎麼參加？</summary><p>會員集點活動已開跑，詳細參加方式與兌換規則請洽店內公告；正式版官網會把集點卡與規則完整放上來。</p></details>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<div class="rule"></div>
+<footer><div class="wrap">
+  <b class="foil">啾啾泰 Chu Chu Thai</b>
+  <div>新竹市東區金山九街 76 號 1 樓・<a href="tel:+88635776677">03-5776677</a>・11:00–21:00</div>
+  <small>官網預覽 Demo：內容取自店家公開資訊，照片為示意圖、價格待正式版補上。</small>
+</div></footer>
+
+<div class="sticky-cta">
+  <a class="btn gold" href="#order">午餐預訂</a>
+  <a class="btn red edge" href="tel:+88635776677">打電話</a>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
+
+  var MENU = [
+    {name:"泰式船麵（美國牛五花）",cat:"noodle",tag:"招牌必點",desc:"濃郁船麵湯頭配美國牛五花，份量全面升級、不加價。",img:"assets/boat.jpg",pos:"46% 58%",alt:"泰式船麵示意照片"},
+    {name:"泰式清湯麵",cat:"noodle",tag:"清爽選擇",desc:"不吃重口味時的清爽選擇，湯頭清甜、午餐吃完不昏沉。",art:"soup"},
+    {name:"泰式鮮蝦炒河粉",cat:"noodle",tag:"經典泰味",desc:"Pad Thai 經典炒河粉，鮮蝦、花生碎與檸檬，酸甜開胃。",img:"assets/padthai.jpg",pos:"50% 42%",alt:"泰式鮮蝦炒河粉示意照片"},
+    {name:"泰式椒麻雞飯",cat:"rice",tag:"下飯首選",desc:"外酥內嫩的椒麻雞配白飯，麻香帶勁，竹科午餐人氣款。",art:"chicken"},
+    {name:"打拋豬",cat:"rice",tag:"經典泰味",desc:"打拋葉與豬絞肉大火快炒，香辣下飯，是泰式餐桌的靈魂。",img:"assets/basil.jpg",pos:"54% 50%",alt:"打拋豬飯示意照片"},
+    {name:"泰式奶茶",cat:"drink",tag:"解辣良伴",desc:"濃郁茶香配煉乳的經典泰奶，配船麵剛剛好。",img:"assets/tea.jpg",pos:"50% 45%",alt:"泰式奶茶示意照片"}
+  ];
+  function picture(m, alt){
+    return m.img ? '<img src="'+m.img+'" alt="'+alt+'" loading="lazy" style="object-position:'+m.pos+'">'
+                 : '<svg aria-hidden="true"><use href="#'+m.art+'"/></svg>';
+  }
+
+  /* 菜單 */
+  var grid = $("menuGrid");
+  function renderMenu(cat, pop){
+    var list = MENU.filter(function(m){ return cat === "all" || m.cat === cat; });
+    grid.className = "menu" + (cat === "all" ? " all" : "");
+    grid.innerHTML = list.map(function(m, i){
+      return '<article class="dish edge'+(pop ? " pop" : "")+'" style="--i:'+i+'"><div class="pic">'+picture(m, m.alt)+'</div>'
+        +'<div class="body"><span class="tag">'+m.tag+'</span><h3>'+m.name+'</h3><p>'+m.desc+'</p><div class="price">價格：正式版補上</div></div></article>';
+    }).join("");
+  }
+  renderMenu("all", false);
+  var tabs = $("tabs").querySelectorAll("button");
+  tabs.forEach(function(b){
+    b.addEventListener("click", function(){
+      tabs.forEach(function(x){ x.setAttribute("aria-pressed", String(x === b)); });
+      renderMenu(b.dataset.cat, true);
+    });
+  });
+
+  /* 預訂 */
+  var qty = MENU.map(function(){ return 0; }), ql = $("qtyList");
+  ql.innerHTML = MENU.map(function(m, i){
+    return '<div class="qty-row"><div class="thumb edge">'+picture(m, "")+'</div><div class="nm">'+m.name+'</div><div class="stepper">'
+      +'<button type="button" aria-label="減少'+m.name+'" data-i="'+i+'" data-d="-1">−</button><output id="q'+i+'">0</output>'
+      +'<button type="button" aria-label="增加'+m.name+'" data-i="'+i+'" data-d="1">+</button></div></div>';
+  }).join("");
+  var dateEl = $("date"), now = new Date();
+  dateEl.value = dateEl.min = [now.getFullYear(), String(now.getMonth()+1).padStart(2,"0"), String(now.getDate()).padStart(2,"0")].join("-");
+  function order(){
+    var total = 0, lines = [];
+    MENU.forEach(function(m, i){ if(qty[i]){ lines.push("・"+m.name+" × "+qty[i]); total += qty[i]; } });
+    if(!total) return null;
+    var s = "【啾啾泰午餐預訂】\n"+lines.join("\n")+"\n共 "+total+" 份\n取餐："+dateEl.value+" "+$("time").value;
+    [["who","訂購人／公司"],["phone","電話"],["memo","備註"]].forEach(function(f){
+      var v = $(f[0]).value.trim(); if(v) s += "\n"+f[1]+"："+v;
+    });
+    return {text:s, total:total};
+  }
+  function refresh(){
+    var r = order();
+    $("summary").textContent = r ? r.text : "尚未選擇品項，點 + 加入餐點。";
+    $("totalLine").textContent = "共 "+(r ? r.total : 0)+" 份"+(r && r.total >= 10 ? "（團訂份量，建議提前電話確認）" : "");
+  }
+  function replay(el, cls){ el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
+  ql.addEventListener("click", function(e){
+    var b = e.target.closest("button"); if(!b) return;
+    var i = +b.dataset.i, d = +b.dataset.d;
+    qty[i] = Math.max(0, Math.min(99, qty[i] + d));
+    $("q"+i).textContent = qty[i];
+    if(d > 0) replay(b.closest(".qty-row").querySelector(".thumb"), "bump");
+    refresh();
+  });
+  ["date","time","who","phone","memo"].forEach(function(id){ $(id).addEventListener("input", refresh); });
+  var toastT;
+  function toast(msg){ var t = $("toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(function(){ t.classList.remove("show"); }, 2600); }
+  $("copyBtn").addEventListener("click", function(){
+    var r = order();
+    if(!r) return toast("先選至少一份餐點再複製摘要");
+    if(!navigator.clipboard) return toast("請長按摘要手動複製");
+    navigator.clipboard.writeText(r.text).then(
+      function(){ toast("摘要已複製，貼給店家即可（示範，不會真的送出）"); },
+      function(){ toast("複製失敗，請長按摘要手動複製"); });
+  });
+  refresh();
+
+  /* 集點 */
+  var MAX = 10, points = 3, stamps = $("stamps");
+  stamps.innerHTML = Array(MAX + 1).join('<div class="stamp">啾</div>');
+  function renderStamps(){
+    Array.prototype.forEach.call(stamps.children, function(el, i){ el.classList.toggle("got", i < points); el.classList.remove("new"); });
+    $("stampText").textContent = points >= MAX ? "集滿了！兌換方式依店家公告（示範）" : "已集 "+points+" 點，還差 "+(MAX - points)+" 點集滿（示範）";
+  }
+  $("stampBtn").addEventListener("click", function(){
+    if(points >= MAX) return toast("已集滿 10 點（示範），正式版依店家規則兌換");
+    points++; renderStamps(); stamps.children[points - 1].classList.add("new");
+  });
+  $("stampReset").addEventListener("click", function(){ points = 0; renderStamps(); });
+  renderStamps();
+
+  /* 捲動進場 */
+  var io = !calm && "IntersectionObserver" in window ? new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } });
+  }, {threshold:.08}) : null;
+  document.querySelectorAll(".reveal").forEach(function(el){ io ? io.observe(el) : el.classList.add("in"); });
+
+  /* 手機底部按鈕：捲過首屏的按鈕後才出現 */
+  var sticky = document.querySelector(".sticky-cta");
+  if("IntersectionObserver" in window){
+    new IntersectionObserver(function(es){
+      var e = es[es.length - 1];
+      sticky.classList.toggle("show", !e.isIntersecting && e.boundingClientRect.top < 0);
+    }).observe(document.querySelector(".hero .btns"));
+  } else sticky.classList.add("show");
+
+  /* 捲動進度金線 */
+  var ticking = false;
+  addEventListener("scroll", function(){
+    if(ticking) return; ticking = true;
+    requestAnimationFrame(function(){
+      ticking = false;
+      var max = document.documentElement.scrollHeight - innerHeight;
+      $("bar").style.transform = "scaleX("+(max > 0 ? Math.min(1, scrollY / max) : 0)+")";
+    });
+  }, {passive:true});
+
+  /* 首屏金粉：離開畫面或切換分頁時停止 */
+  (function(){
+    var cv = $("dust"), cx = cv.getContext("2d");
+    if(!io || !cx) return;
+    var w, h, raf = 0, last = 0, seen = false, dots = [];
+    function size(){
+      var d = Math.min(devicePixelRatio || 1, 2);
+      w = cv.clientWidth; h = cv.clientHeight;
+      cv.width = w * d; cv.height = h * d; cx.setTransform(d, 0, 0, d, 0, 0);
+    }
+    size();
+    for(var i = 0, n = w < 700 ? 24 : 48; i < n; i++) dots.push({x:Math.random(), y:Math.random(), r:.7 + Math.random() * 1.7, v:.012 + Math.random() * .026, p:Math.random() * 6.28});
+    function draw(t){
+      var dt = Math.min(.05, (t - last) / 1000); last = t;
+      cx.clearRect(0, 0, w, h);
+      dots.forEach(function(o){
+        o.y -= o.v * dt; if(o.y < -.02){ o.y = 1.02; o.x = Math.random(); }
+        cx.globalAlpha = .2 + .65 * Math.pow(Math.sin(t / 1100 + o.p), 2);
+        cx.fillStyle = o.r > 1.6 ? "#fff0bf" : "#e9c46a";
+        cx.beginPath(); cx.arc(o.x * w + Math.sin(t / 2600 + o.p) * 12, o.y * h, o.r, 0, 6.28); cx.fill();
+      });
+      raf = requestAnimationFrame(draw);
+    }
+    function toggle(){
+      cancelAnimationFrame(raf);
+      if(seen && !document.hidden){ last = performance.now(); raf = requestAnimationFrame(draw); }
+    }
+    new IntersectionObserver(function(es){ seen = es[es.length - 1].isIntersecting; toggle(); }).observe(cv);
+    document.addEventListener("visibilitychange", toggle);
+    addEventListener("resize", size);
+  })();
+})();
+</script>
+</body>
+</html>
