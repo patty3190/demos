@@ -13,11 +13,10 @@
 
 | 檔案 | 來源 |
 | --- | --- |
-| hero.jpg、hero-m.jpg、og.jpg | https://www.pexels.com/photo/okinawa-island-in-ocean-8582260/ |
+| cove.jpg | https://www.pexels.com/photo/okinawa-island-in-ocean-8582260/ |
 | house-minami.jpg | https://www.pexels.com/photo/traditional-japanese-room-with-kotatsu-table-30987884/ |
 | house-seatime.jpg | https://www.pexels.com/photo/tranquil-turquoise-waters-of-okinawa-shoreline-31783924/ |
 | road.jpg | https://www.pexels.com/photo/an-asphalt-road-along-the-shoreline-7968193/ |
 | aquarium.jpg | https://www.pexels.com/photo/a-people-looking-at-the-big-aquarium-5321497/ |
-| hibiscus.jpg | https://www.pexels.com/photo/vibrant-red-hibiscus-flower-close-up-41332692/ |
 | water.jpg | https://www.pexels.com/photo/aerial-view-of-pristine-blue-ocean-waters-12087736/ |
-| senaga.jpg | 沿用原預覽網頁的照片，授權來源未確認，正式上線前請確認或更換 |
+| hero.jpg、hero-m.jpg、og.jpg、senaga.jpg | 沿用原預覽網頁的照片，授權來源未確認，正式上線前請確認或更換 |
