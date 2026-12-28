@@ -1,0 +1,818 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>殯葬小仙童—金奇｜品牌官網預覽 Demo</title>
+<meta name="description" content="殯葬小仙童—金奇品牌官網預覽：禮儀學、生命教育、寵物殯葬與包單系統 Demo。" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver" in window)document.documentElement.classList.add("motion");</script>
+<style>
+  :root{
+    --bg:#0c0918; --bg2:#130e28; --panel:#1a1436; --panel2:#211a45;
+    --line:rgba(212,175,95,.22); --line2:rgba(167,150,214,.18);
+    --gold:#d4af5f; --gold2:#eed49a; --purple:#9a86d6; --violet:#6d5bb0;
+    --text:#f0ead9; --muted:#b3aad0; --faint:#8d84b3;
+    --ok:#8fd6b4;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:"Noto Sans TC",system-ui,sans-serif; line-height:1.75;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  h1,h2,h3,.serif{font-family:"Noto Serif TC",serif}
+  a{color:var(--gold2)}
+  button,input,select,textarea{font:inherit}
+  button{cursor:pointer}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  section{padding:72px 0}
+  .kicker{color:var(--gold);letter-spacing:.35em;font-size:.78rem;font-weight:700;margin:0 0 10px}
+  h2{font-size:clamp(1.7rem,4.5vw,2.5rem);line-height:1.35;margin:0 0 14px;font-weight:900}
+  .lead{color:var(--muted);max-width:44em;margin:0}
+  .gold{color:var(--gold2)}
+
+  /* top bar */
+  .topbar{position:sticky;top:0;z-index:50;background:rgba(12,9,24,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .topbar-in{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+  .brand{font-family:"Noto Serif TC",serif;font-weight:900;font-size:1.05rem;color:var(--text);text-decoration:none;white-space:nowrap}
+  .brand span{color:var(--gold)}
+  .demo-badge{background:var(--gold);color:#241a05;font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap}
+  nav.main{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+  nav.main a{color:var(--muted);text-decoration:none;font-size:.9rem;padding:8px 10px;border-radius:8px;min-height:36px;display:inline-flex;align-items:center}
+  nav.main a:hover{color:var(--gold2);background:rgba(212,175,95,.08)}
+
+  /* hero */
+  .hero{position:relative;padding:0;overflow:hidden;background:var(--bg2)}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;min-height:640px}
+  .hero-copy{padding:84px 0 72px;display:flex;flex-direction:column;justify-content:center}
+  .hero h1{font-size:clamp(2.4rem,6vw,4rem);line-height:1.25;margin:0 0 8px;font-weight:900}
+  .hero h1 .thin{display:block;font-size:.52em;font-weight:700;color:var(--gold2);letter-spacing:.14em;margin-bottom:14px}
+  .hero .claim{font-family:"Noto Serif TC",serif;font-size:clamp(1.25rem,3vw,1.7rem);color:var(--text);margin:22px 0 6px;line-height:1.6}
+  .hero .claim em{font-style:normal;color:var(--gold2)}
+  .hero p.sub{color:var(--muted);max-width:34em;margin:10px 0 0}
+  .who{margin-top:26px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:.95rem}
+  .who b{color:var(--text)}
+  .cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 26px;border-radius:999px;text-decoration:none;font-weight:700;border:1px solid var(--gold)}
+  .btn-solid{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#241a05}
+  .btn-ghost{color:var(--gold2);background:transparent}
+  .hero-img{position:relative;min-height:420px}
+  .hero-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 62%}
+  .hero-img::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg2) 0%,transparent 22%),linear-gradient(0deg,rgba(12,9,24,.55),transparent 40%)}
+  .img-note{position:absolute;right:14px;bottom:12px;z-index:2;font-size:.72rem;color:rgba(240,234,217,.75);background:rgba(12,9,24,.55);padding:3px 10px;border-radius:999px}
+
+  .creds{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg2)}
+  .creds-in{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+  .cred{padding:26px 20px;border-left:1px solid var(--line2)}
+  .cred:first-child{border-left:none}
+  .cred .t{font-family:"Noto Serif TC",serif;font-weight:700;color:var(--gold2);font-size:1.02rem;line-height:1.5}
+  .cred .d{color:var(--faint);font-size:.85rem;margin-top:4px;line-height:1.6}
+
+  .manifesto{font-family:"Noto Serif TC",serif;font-size:clamp(1.3rem,3.4vw,1.9rem);line-height:1.85;max-width:26em;margin:0}
+  .manifesto em{font-style:normal;color:var(--gold2)}
+  .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+  .pillar{background:var(--panel);border:1px solid var(--line2);border-radius:18px;padding:28px 24px}
+  .pillar .no{font-family:"Noto Serif TC",serif;color:var(--gold);font-size:.9rem;letter-spacing:.3em}
+  .pillar h3{margin:10px 0 8px;font-size:1.25rem}
+  .pillar p{color:var(--muted);margin:0;font-size:.95rem}
+
+  /* education */
+  .edu{background:linear-gradient(180deg,var(--bg),var(--bg2) 18%,var(--bg2) 82%,var(--bg))}
+  .tabs{display:flex;gap:10px;flex-wrap:wrap;margin:30px 0 24px}
+  .tab{min-height:44px;padding:10px 22px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);font-weight:700}
+  .tab[aria-pressed="true"]{background:var(--gold);color:#241a05;border-color:var(--gold)}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .card{text-align:left;background:var(--panel);border:1px solid var(--line2);border-radius:18px;padding:26px 24px;color:var(--text);width:100%;display:flex;flex-direction:column;gap:8px}
+  .card:hover{border-color:var(--line)}
+  .card .cat{font-size:.75rem;letter-spacing:.25em;color:var(--purple);font-weight:700}
+  .card h3{margin:0;font-size:1.18rem;line-height:1.55}
+  .card p{margin:0;color:var(--muted);font-size:.92rem;flex:1}
+  .card .more{color:var(--gold2);font-size:.88rem;font-weight:700}
+  .demo-note{color:var(--faint);font-size:.85rem;margin-top:18px}
+
+  /* cooperation */
+  .coop-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
+  .coop-types{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+  .chip{border:1px solid var(--line);color:var(--gold2);border-radius:999px;padding:8px 16px;font-size:.9rem;background:rgba(212,175,95,.06)}
+  form.panel,.panelbox{background:var(--panel);border:1px solid var(--line2);border-radius:20px;padding:28px 24px}
+  .field{margin-bottom:16px}
+  label{display:block;font-weight:700;font-size:.9rem;margin-bottom:6px}
+  input[type="text"],input[type="number"],select,textarea{
+    width:100%;min-height:48px;background:var(--bg2);border:1px solid var(--line2);
+    border-radius:12px;color:var(--text);padding:11px 14px}
+  textarea{min-height:110px;resize:vertical}
+  .form-msg{display:none;margin-top:16px;border:1px solid rgba(143,214,180,.4);background:rgba(143,214,180,.08);color:var(--ok);border-radius:12px;padding:14px 16px;font-size:.92rem}
+  .form-msg.show{display:block}
+  .btn-block{width:100%}
+
+  /* services */
+  .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px}
+  .svc{border-top:2px solid var(--gold);padding:20px 4px 4px}
+  .svc h3{margin:0 0 6px;font-size:1.15rem}
+  .svc p{margin:0;color:var(--muted);font-size:.93rem}
+  .steps{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:48px;counter-reset:step}
+  .step{background:var(--panel);border:1px solid var(--line2);border-radius:16px;padding:20px 16px}
+  .step .n{font-family:"Noto Serif TC",serif;color:var(--gold);font-weight:900;font-size:1.3rem}
+  .step h3{margin:6px 0 4px;font-size:1rem}
+  .step p{margin:0;color:var(--faint);font-size:.83rem;line-height:1.65}
+  .eval{margin-top:36px;border:1px dashed var(--line);border-radius:16px;padding:22px 24px;color:var(--muted);font-size:.94rem;background:rgba(212,175,95,.04)}
+  .eval b{color:var(--gold2)}
+
+  /* dashboard */
+  .dash{background:linear-gradient(180deg,var(--bg),#171130 20%,#171130 80%,var(--bg))}
+  .dash-shell{background:#100b26;border:1px solid var(--line);border-radius:22px;overflow:hidden;margin-top:36px}
+  .dash-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 22px;border-bottom:1px solid var(--line2);background:rgba(212,175,95,.05)}
+  .dash-head .t{font-family:"Noto Serif TC",serif;font-weight:900}
+  .dash-head .s{color:var(--faint);font-size:.82rem}
+  .dash-body{display:grid;grid-template-columns:300px 1fr}
+  .case-list{border-right:1px solid var(--line2);padding:18px}
+  .case-list h3{margin:0 0 12px;font-size:.95rem;color:var(--muted);letter-spacing:.15em}
+  .case-btn{width:100%;text-align:left;background:transparent;border:1px solid var(--line2);border-radius:14px;padding:14px 16px;color:var(--text);margin-bottom:10px;min-height:44px}
+  .case-btn[aria-pressed="true"]{background:var(--panel2);border-color:var(--gold)}
+  .case-btn .ct{font-weight:700;display:block}
+  .case-btn .cd{color:var(--faint);font-size:.82rem;display:block;margin-top:2px}
+  .stage-tag{display:inline-block;font-size:.72rem;font-weight:700;color:#241a05;background:var(--gold);border-radius:999px;padding:1px 9px;margin-top:6px}
+  .case-detail{padding:22px}
+  .case-detail h3{margin:0;font-size:1.35rem}
+  .case-meta{color:var(--faint);font-size:.88rem;margin:4px 0 20px}
+  .progress-track{height:10px;border-radius:999px;background:rgba(167,150,214,.18);overflow:hidden}
+  .progress-fill{height:100%;background:linear-gradient(90deg,var(--violet),var(--gold));border-radius:999px;transition:width .35s ease}
+  .stages{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:14px 0 6px}
+  .stage{text-align:center;font-size:.76rem;color:var(--faint);line-height:1.5;padding:8px 2px;border-radius:10px}
+  .stage .dot{display:block;width:14px;height:14px;border-radius:50%;border:2px solid var(--faint);margin:0 auto 6px;background:transparent}
+  .stage.done{color:var(--muted)} .stage.done .dot{background:var(--violet);border-color:var(--violet)}
+  .stage.now{color:var(--gold2);font-weight:700;background:rgba(212,175,95,.08)}
+  .stage.now .dot{background:var(--gold);border-color:var(--gold)}
+  .stage-actions{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 26px}
+  .small-btn{min-height:44px;padding:10px 20px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--gold2);font-weight:700}
+  .small-btn:disabled{opacity:.35;cursor:not-allowed}
+  .small-btn.primary{background:var(--gold);color:#241a05;border-color:var(--gold)}
+  .detail-grid{display:grid;grid-template-columns:1fr 1.35fr;gap:18px;align-items:start}
+  .mini{background:var(--panel);border:1px solid var(--line2);border-radius:16px;padding:20px}
+  .mini h4{margin:0 0 14px;font-size:.95rem;letter-spacing:.12em;color:var(--gold2)}
+  .kv{display:grid;grid-template-columns:84px 1fr;gap:6px 12px;font-size:.92rem}
+  .kv dt{color:var(--faint)} .kv dd{margin:0}
+  .fee-row{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line2);font-size:.92rem}
+  .fee-row .fname{font-weight:500}
+  .fee-row .funit{color:var(--faint);font-size:.8rem;display:block}
+  .qty{display:inline-flex;align-items:center;gap:6px}
+  .qty button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--gold2);font-size:1.05rem;line-height:1}
+  .qty .qv{min-width:1.6em;text-align:center;font-weight:700}
+  .famt{font-weight:700;min-width:5.2em;text-align:right}
+  .fee-add{display:grid;grid-template-columns:1fr auto;gap:10px;margin-top:16px}
+  .fee-total{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);display:grid;gap:6px;font-size:.95rem}
+  .fee-total .row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .fee-total .grand{font-family:"Noto Serif TC",serif;font-size:1.25rem;font-weight:900;color:var(--gold2)}
+  .fee-total input{width:130px;min-height:42px;text-align:right}
+  .dash-note{color:var(--faint);font-size:.83rem;margin-top:14px}
+
+  /* contact / footer */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:32px}
+  .contact-card{background:var(--panel);border:1px solid var(--line2);border-radius:18px;padding:26px 24px}
+  .contact-card h3{margin:0 0 6px}
+  .contact-card p{color:var(--muted);margin:0 0 16px;font-size:.93rem}
+  .placeholder{color:var(--faint);font-size:.9rem}
+  footer{border-top:1px solid var(--line2);padding:36px 0 calc(36px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));color:var(--faint);font-size:.85rem}
+  footer .serif{color:var(--muted);font-size:1rem}
+
+  dialog{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:20px;max-width:min(560px,92vw);padding:0}
+  dialog::backdrop{background:rgba(5,3,14,.75)}
+  .dlg-in{padding:30px 28px}
+  .dlg-in .cat{font-size:.75rem;letter-spacing:.25em;color:var(--purple);font-weight:700}
+  .dlg-in h3{margin:8px 0 12px;font-size:1.4rem;line-height:1.5}
+  .dlg-in p{color:var(--muted)}
+  .dlg-close{margin-top:18px}
+
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr;min-height:0}
+    .hero-copy{padding:56px 0 40px}
+    .hero-img{min-height:340px;order:2}
+    .hero-img::after{background:linear-gradient(0deg,var(--bg) 0%,transparent 30%),linear-gradient(180deg,var(--bg2) 0%,transparent 25%)}
+    .creds-in{grid-template-columns:1fr 1fr}
+    .cred{border-left:none;border-top:1px solid var(--line2)}
+    .pillars,.cards,.svc-grid{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr 1fr}
+    .coop-grid,.contact-grid,.detail-grid{grid-template-columns:1fr}
+    .dash-body{grid-template-columns:1fr}
+    .case-list{border-right:none;border-bottom:1px solid var(--line2)}
+    .stages{grid-template-columns:repeat(3,1fr)}
+    section{padding:54px 0}
+    nav.main{margin-left:0}
+    .fee-row{gap:6px}
+    .qty{gap:3px}
+    .qty button{width:32px;height:36px}
+    .famt{min-width:0;font-size:.88rem}
+    .fee-add{grid-template-columns:1fr}
+    .case-detail{padding:18px 14px}
+    .mini{padding:16px 14px}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.progress-fill{transition:none}}
+
+  /* ---------- 輕量動畫（系統設定「減少動態」時全部停用） ---------- */
+  .hero-fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  @keyframes rise{from{opacity:0;translate:0 22px}}
+  @keyframes fade{from{opacity:0}}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(212,175,95,.5)}60%{box-shadow:0 0 0 8px rgba(212,175,95,0)}}
+  @keyframes sheen{from{background-position:120% 0,0 0}to{background-position:-60% 0,0 0}}
+  .motion .hero-copy>*{animation:rise .9s cubic-bezier(.2,.7,.2,1) backwards}
+  .motion .hero-copy>:nth-child(2){animation-delay:.18s}
+  .motion .hero-copy>:nth-child(3){animation-delay:.32s}
+  .motion .hero-copy>:nth-child(4){animation-delay:.46s}
+  .motion .hero-copy>:nth-child(5){animation-delay:.6s}
+  .motion .hero-img{animation:fade 1.6s ease backwards}
+  .motion .rv{opacity:0}
+  .motion .rv.in{opacity:1;animation:rise .8s cubic-bezier(.2,.7,.2,1) var(--d,0s) backwards}
+  .motion .pillar,.motion .card,.motion .step,.motion .contact-card{transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease}
+  .motion .btn,.motion .tab,.motion .small-btn,.motion .case-btn,.motion .chip{transition:transform .2s ease,background-color .25s ease,color .25s ease,border-color .25s ease,box-shadow .25s ease}
+  .motion .btn:active,.motion .small-btn:active:not(:disabled),.motion .tab:active{transform:scale(.97)}
+  .motion .btn-solid:hover{background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.5) 50%,transparent 60%) 0 0/220% 100% no-repeat,linear-gradient(135deg,var(--gold2),var(--gold));animation:sheen .9s ease}
+  @media (hover:hover){
+    .motion .pillar:hover,.motion .card:hover,.motion .step:hover,.motion .contact-card:hover{transform:translateY(-4px);border-color:var(--line);box-shadow:0 14px 34px rgba(5,3,14,.45)}
+    .motion .btn:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(212,175,95,.18)}
+  }
+  .motion .stage.now .dot{animation:pulse 2.4s ease-out infinite}
+  .motion .case-detail.swap{animation:fade .45s ease}
+  .motion dialog[open]{animation:rise .35s ease}
+  .motion dialog[open]::backdrop{animation:fade .35s ease}
+  .motion .form-msg.show{animation:rise .4s ease}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#top">殯葬小仙童<span>—金奇</span></a>
+    <span class="demo-badge">官網預覽 Demo</span>
+    <nav class="main" aria-label="主選單">
+      <a href="#philosophy">品牌理念</a>
+      <a href="#education">教育專區</a>
+      <a href="#cooperation">異業合作</a>
+      <a href="#services">服務與流程</a>
+      <a href="#system">包單系統</a>
+      <a href="#contact">聯絡</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- 首屏 -->
+  <section class="hero" style="padding:0">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <h1><span class="thin">殯葬小仙童</span>金奇</h1>
+        <p class="claim">告別，也可以是一種<em>創作</em>。<br>禮儀，是我們理解生命的方式。</p>
+        <p class="sub">以禮儀學為底、以設計為形、以教育為志——這裡談的不只是喪禮，而是我們如何好好說再見，並讓更多人提早學會這件事。</p>
+        <div class="cta-row">
+          <a class="btn btn-solid" href="#philosophy">認識品牌理念</a>
+          <a class="btn btn-ghost" href="#system">看包單系統 Demo</a>
+        </div>
+        <p class="who"><b>吳金奇</b>　中華生死學會秘書長<br>禮儀學 × 實務應用｜生命教育｜寵物殯葬禮儀與服務設計</p>
+      </div>
+      <div class="hero-img">
+        <img src="assets/hero-lotus.webp" alt="深紫夜空下，一朵金色蓮花在水面綻放，光點升向弦月（品牌主視覺示意圖）" />
+        <canvas class="hero-fx" id="heroFx" aria-hidden="true"></canvas>
+        <span class="img-note">主視覺示意圖，正式版可換品牌攝影</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="creds">
+    <div class="wrap creds-in">
+      <div class="cred"><div class="t">中華生死學會秘書長</div><div class="d">學術社群與實務現場之間的橋</div></div>
+      <div class="cred"><div class="t">南華大學交流講座</div><div class="d">禮儀學 × 實務應用，站上講台談現場</div></div>
+      <div class="cred"><div class="t">寵物殯葬禮儀設計</div><div class="d">為毛孩的告別，設計同等的鄭重</div></div>
+      <div class="cred"><div class="t">生命教育推廣</div><div class="d">在還來得及的時候，練習說再見</div></div>
+    </div>
+  </div>
+
+  <!-- 品牌理念 -->
+  <section id="philosophy">
+    <div class="wrap">
+      <p class="kicker">品牌理念</p>
+      <p class="manifesto">多數禮儀網站，是做給評鑑看的。<br>這一座，是做給<em>還活著的人</em>看的——<br>讓異業看見一種可能，讓一般人提早理解告別，讓每一次送行，都長得像逝者自己。</p>
+      <div class="pillars">
+        <article class="pillar">
+          <div class="no">其一</div>
+          <h3>學術底蘊</h3>
+          <p>禮儀不是流程表，是一門學問。從生死學的視角理解儀式背後的意義，每一個安排都說得出為什麼。</p>
+        </article>
+        <article class="pillar">
+          <div class="no">其二</div>
+          <h3>設計思維</h3>
+          <p>個性化喪禮不是加價項目，而是基本態度：空間、音樂、文字與物件，共同述說一個人的一生。</p>
+        </article>
+        <article class="pillar">
+          <div class="no">其三</div>
+          <h3>教育使命</h3>
+          <p>把殯葬從禁忌裡帶出來。透過講座、文章與跨域合作，讓告別成為社會能公開討論的課題。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 教育專區 -->
+  <section id="education" class="edu">
+    <div class="wrap">
+      <p class="kicker">教育專區</p>
+      <h2>先理解，才不慌張</h2>
+      <p class="lead">生命教育、禮儀學與寵物殯葬——把現場累積的知識寫下來，讓家屬在需要之前，先有一個可以查、可以想的地方。點任一篇文章可預覽內容形式。</p>
+      <div class="tabs" role="group" aria-label="文章分類">
+        <button class="tab" data-filter="all" aria-pressed="true">全部</button>
+        <button class="tab" data-filter="life" aria-pressed="false">生命教育</button>
+        <button class="tab" data-filter="rite" aria-pressed="false">禮儀學</button>
+        <button class="tab" data-filter="pet" aria-pressed="false">寵物殯葬</button>
+      </div>
+      <div class="cards" id="articleCards"></div>
+      <p class="demo-note">※ 文章為示範內容，正式版將由金奇撰寫／授權刊登，並可串接講座與活動資訊。</p>
+    </div>
+  </section>
+
+  <!-- 異業合作 -->
+  <section id="cooperation">
+    <div class="wrap coop-grid">
+      <div>
+        <p class="kicker">異業合作</p>
+        <h2>告別這件事，<br>值得更多專業一起參與</h2>
+        <p class="lead">一場好的告別，需要花藝的季節感、攝影的凝視、音樂的呼吸、空間的留白，也需要教育與照護專業的陪伴。如果你也在想「我的專業，能為生命的最後一程做什麼」，歡迎來談跨域合作——聯名策劃、講座邀約、品牌聯名或服務設計，都從一次對話開始。</p>
+        <div class="coop-types">
+          <span class="chip">花藝與植物設計</span><span class="chip">攝影與影像</span>
+          <span class="chip">音樂與表演</span><span class="chip">空間與展場設計</span>
+          <span class="chip">寵物品牌與獸醫</span><span class="chip">教育機構</span>
+          <span class="chip">醫療與長照</span><span class="chip">文創與出版</span>
+        </div>
+      </div>
+      <form class="panel" id="coopForm">
+        <h3 class="serif" style="margin:0 0 18px;font-size:1.25rem">合作邀約（表單示範）</h3>
+        <div class="field">
+          <label for="coopOrg">公司／單位名稱</label>
+          <input type="text" id="coopOrg" placeholder="例：○○花藝工作室" required>
+        </div>
+        <div class="field">
+          <label for="coopName">聯絡人</label>
+          <input type="text" id="coopName" placeholder="您的稱呼" required>
+        </div>
+        <div class="field">
+          <label for="coopType">想談的合作類型</label>
+          <select id="coopType">
+            <option>聯名策劃告別儀式</option>
+            <option>講座／課程邀約</option>
+            <option>品牌聯名與內容合作</option>
+            <option>寵物殯葬相關合作</option>
+            <option>其他想法</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="coopIdea">您的想法</label>
+          <textarea id="coopIdea" placeholder="簡單描述想一起做的事，正式版送出後將直接進入後台待辦。"></textarea>
+        </div>
+        <button class="btn btn-solid btn-block" type="submit">送出合作邀約</button>
+        <div class="form-msg" id="coopMsg" role="status"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- 服務與流程 -->
+  <section id="services" style="background:var(--bg2)">
+    <div class="wrap">
+      <p class="kicker">服務與流程</p>
+      <h2>服務項目</h2>
+      <p class="lead">該完整的地方完整，該特別的地方特別。以下為服務範圍示範，正式版將補上完整說明與收費方式。</p>
+      <div class="svc-grid">
+        <article class="svc"><h3>個性化喪禮規劃</h3><p>以逝者的一生為腳本，設計專屬的告別儀式：主題、空間、音樂、追思內容一體規劃。</p></article>
+        <article class="svc"><h3>禮儀諮詢與治喪協調</h3><p>從接案、訪談到儀式當日，全程協調各環節，家屬只需要好好陪伴與告別。</p></article>
+        <article class="svc"><h3>寵物殯葬禮儀</h3><p>毛孩也是家人。以同等的鄭重，設計寵物的告別儀式與紀念方式。</p></article>
+        <article class="svc"><h3>生命教育講座</h3><p>校園、企業與社群講座：生死學入門、預立告別、禮儀素養，皆可邀約。</p></article>
+        <article class="svc"><h3>預立告別規劃諮詢</h3><p>在健康的時候先想好：儀式形式、想說的話、想留下的東西，提早寫進人生清單。</p></article>
+        <article class="svc"><h3>跨域合作策劃</h3><p>與異業品牌共同策劃告別相關的服務、展覽與內容，讓產業的邊界再往外推一點。</p></article>
+      </div>
+
+      <h2 style="margin-top:64px">治喪流程</h2>
+      <div class="steps">
+        <div class="step"><div class="n">一</div><h3>接案諮詢</h3><p>先聽家屬說，了解逝者與家庭的狀況。</p></div>
+        <div class="step"><div class="n">二</div><h3>需求訪談</h3><p>宗教信仰、儀式形式、預算範圍逐項確認。</p></div>
+        <div class="step"><div class="n">三</div><h3>方案規劃</h3><p>提出儀式設計與費用明細，白紙黑字。</p></div>
+        <div class="step"><div class="n">四</div><h3>治喪執行</h3><p>場地、人員、用品協調，進度即時同步。</p></div>
+        <div class="step"><div class="n">五</div><h3>告別儀式</h3><p>當日主持與流程掌控，家屬安心送行。</p></div>
+        <div class="step"><div class="n">六</div><h3>結案關懷</h3><p>後續事宜協助與關懷，告別之後仍在。</p></div>
+      </div>
+
+      <div class="eval">
+        <b>評鑑項目，一樣不少。</b>服務項目、治喪流程、收費說明方式與聯絡方式，本頁皆已完整呈現；公司登記資訊、服務電話、地址與正式收費標準，<b>正式版補上</b>。網站不是為評鑑而存在，但評鑑要看的，我們都準備好。
+      </div>
+    </div>
+  </section>
+
+  <!-- 包單系統 Demo -->
+  <section id="system" class="dash">
+    <div class="wrap">
+      <p class="kicker">包單系統</p>
+      <h2>前台是品牌，後台是實務</h2>
+      <p class="lead">家屬與合作方從官網進來，案件直接進系統：進度、家屬資料、費用明細一處管理，不再靠訊息與紙本對資料。下面是可實際操作的後台示範——切換案件、推進進度、調整費用項目試算看看。</p>
+
+      <div class="dash-shell">
+        <div class="dash-head">
+          <span class="t">包單管理後台</span>
+          <span class="demo-badge">Demo</span>
+          <span class="s">以下案件與金額皆為示範資料</span>
+        </div>
+        <div class="dash-body">
+          <aside class="case-list">
+            <h3>案件列表</h3>
+            <div id="caseList"></div>
+          </aside>
+          <div class="case-detail">
+            <h3 id="caseTitle"></h3>
+            <p class="case-meta" id="caseMeta"></p>
+            <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+            <div class="stages" id="stageRow"></div>
+            <div class="stage-actions">
+              <button class="small-btn" id="stageBack">← 退回上一階段</button>
+              <button class="small-btn primary" id="stageNext">推進到下一階段 →</button>
+              <span id="stageHint" style="align-self:center;color:var(--faint);font-size:.88rem"></span>
+            </div>
+            <div class="detail-grid">
+              <div class="mini">
+                <h4>家屬資料</h4>
+                <dl class="kv" id="familyKv"></dl>
+              </div>
+              <div class="mini">
+                <h4>費用明細試算（示範金額）</h4>
+                <div id="feeRows"></div>
+                <div class="fee-add">
+                  <select id="feeAddSelect" aria-label="新增費用項目"></select>
+                  <button class="small-btn" id="feeAddBtn" type="button">＋ 新增項目</button>
+                </div>
+                <div class="fee-total">
+                  <div class="row"><span>費用總計</span><span class="grand" id="feeGrand"></span></div>
+                  <div class="row"><label for="feePaid" style="margin:0">已收金額（元）</label>
+                    <input type="number" id="feePaid" min="0" step="1000"></div>
+                  <div class="row"><span>尾款</span><b id="feeBalance"></b></div>
+                </div>
+              </div>
+            </div>
+            <p class="dash-note">正式版可再擴充：家屬進度查詢頁、文件上傳、電子簽名、收款紀錄與提醒通知——核心先一次到位，功能依實務再長。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 聯絡 -->
+  <section id="contact">
+    <div class="wrap">
+      <p class="kicker">聯絡</p>
+      <h2>先從認識開始</h2>
+      <p class="lead">想談合作、邀講座，或只是好奇殯葬產業的另一種樣子，都歡迎先從社群認識金奇。</p>
+      <div class="contact-grid">
+        <div class="contact-card">
+          <h3 class="serif">Threads／Instagram</h3>
+          <p>@wow1993che — 殯葬小仙童—金奇的日常、觀點與講座資訊。</p>
+          <div class="cta-row" style="margin-top:0">
+            <a class="btn btn-solid" href="https://www.threads.net/@wow1993che" target="_blank" rel="noopener">Threads @wow1993che</a>
+            <a class="btn btn-ghost" href="https://www.instagram.com/wow1993che/" target="_blank" rel="noopener">Instagram</a>
+          </div>
+        </div>
+        <div class="contact-card">
+          <h3 class="serif">正式聯絡資訊</h3>
+          <p class="placeholder">服務電話：正式版補上<br>LINE 官方帳號：正式版補上<br>公司地址：正式版補上<br>服務時間：正式版補上</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="serif">殯葬小仙童—金奇</p>
+    <p>本頁為品牌官網預覽 Demo：文章、案件與金額皆為示範內容，主視覺為示意圖；正式版將補上公司資訊、聯絡方式與正式收費標準。</p>
+  </div>
+</footer>
+
+<dialog id="articleDialog">
+  <div class="dlg-in">
+    <div class="cat" id="dlgCat"></div>
+    <h3 id="dlgTitle"></h3>
+    <p id="dlgBody"></p>
+    <p style="color:var(--faint);font-size:.85rem">（示範文章節錄，正式版刊登完整內容）</p>
+    <button class="btn btn-ghost dlg-close" id="dlgClose">關閉</button>
+  </div>
+</dialog>
+
+<script>
+(function(){
+  "use strict";
+  var fmt = function(n){ return "NT$ " + n.toLocaleString("zh-TW"); };
+
+  /* ---------- 教育專區 ---------- */
+  var ARTICLES = [
+    {cat:"life", catName:"生命教育", title:"在還來得及的時候，練習說再見",
+     excerpt:"告別不是某一天突然要面對的考試。從日常的道謝、道歉與道愛開始，生命教育其實是活著的人的功課。",
+     body:"我們習慣把「再見」留到最後一刻才說，於是它變得沉重而倉促。生命教育的第一課，是把告別拆回日常：謝謝你今天的陪伴、對不起我剛才的口氣、我愛你所以想先說清楚。當這些話平常就說得出口，真正告別的那天，遺憾會少很多。這也是金奇走進校園與社群談生命教育的原因——不是談死亡，是談如何好好活著。"},
+    {cat:"rite", catName:"禮儀學", title:"禮儀不是流程表：儀式背後的意義",
+     excerpt:"鞠躬幾次、站哪個位置——每個動作都有來歷。理解意義之後，儀式才從「照做」變成「表達」。",
+     body:"傳統禮儀常被誤解為繁文縟節，但每一個環節原本都在回答一個問題：我們與逝者的關係是什麼？家屬的哀傷要安放在哪裡？社群如何共同承擔失去？當禮儀工作者只剩流程表，儀式就空了；當我們把意義找回來，同樣的動作，會變成真正的告別。這是禮儀學走進實務現場時，最重要的一件事。"},
+    {cat:"pet", catName:"寵物殯葬", title:"毛孩也是家人：寵物告別的服務設計",
+     excerpt:"寵物殯葬不該是「縮小版的人類喪禮」。從陪伴年限、生活物件到紀念方式，設計要從牠的一生出發。",
+     body:"一隻陪伴了十五年的貓，牠的告別值得同等的鄭重。好的寵物殯葬設計，會先問：牠喜歡什麼？家裡哪個角落是牠的位置？家人想用什麼方式記得牠？儀式的規模可以小，但情感的密度不能打折。把寵物當家人看待的社會，正在學著把告別也當一回事——這正是這個產業正在生長的方向。"},
+    {cat:"life", catName:"生命教育", title:"預立告別：把最後一場聚會，留給自己設計",
+     excerpt:"音樂、照片、想說的話——提早想好，不是觸霉頭，是把選擇權留在自己手上，也替家人卸下猜測的負擔。",
+     body:"很多人以為談自己的喪禮不吉利，但換個角度想：那是人生最後一場以你為主角的聚會，為什麼不自己設計？選一首歌、留一段話、指定一張照片，都是把「我希望被如何記得」說清楚。更重要的是，家人不必在悲傷中猜測你的心意。預立告別，是給自己與家人的一份體貼。"},
+    {cat:"rite", catName:"禮儀學", title:"個性化喪禮怎麼做？從一個人的故事開始",
+     excerpt:"愛釣魚的阿公、跳一輩子舞的阿嬤——告別儀式的素材，其實都在逝者的一生裡，不必外求。",
+     body:"個性化喪禮不是砸錢做佈置，而是把逝者的故事變成儀式的語言。他的工具、她的舞鞋、一家人去過的地方、他最愛的那首歌——這些物件與記憶排進流程裡，賓客走進會場，就像走進他的一生。設計的工作，是幫家屬把故事整理成一場完整的告別。"},
+    {cat:"pet", catName:"寵物殯葬", title:"孩子第一次面對死亡，常常是從寵物開始",
+     excerpt:"毛孩的離開，是許多孩子人生第一堂生死課。大人如何陪伴，會影響他一輩子看待告別的方式。",
+     body:"當家裡的寵物離開，孩子第一次真實地碰到「再也見不到」。這時候大人的態度至關重要：不要用「牠去旅行了」含糊帶過，也不要禁止孩子哭。讓孩子參與告別、說出想對牠說的話、一起做一個紀念——這堂課學得好，孩子長大後面對更大的失去時，會多一份力量。"}
+  ];
+  var cardsEl = document.getElementById("articleCards");
+  var dlg = document.getElementById("articleDialog");
+  function renderArticles(filter){
+    cardsEl.innerHTML = "";
+    ARTICLES.forEach(function(a, i){
+      if(filter !== "all" && a.cat !== filter) return;
+      var b = document.createElement("button");
+      b.className = "card"; b.type = "button";
+      b.innerHTML = '<span class="cat"></span><h3></h3><p></p><span class="more">閱讀節錄 →</span>';
+      b.querySelector(".cat").textContent = a.catName;
+      b.querySelector("h3").textContent = a.title;
+      b.querySelector("p").textContent = a.excerpt;
+      b.addEventListener("click", function(){
+        document.getElementById("dlgCat").textContent = a.catName;
+        document.getElementById("dlgTitle").textContent = a.title;
+        document.getElementById("dlgBody").textContent = a.body;
+        if(dlg.showModal) dlg.showModal();
+      });
+      cardsEl.appendChild(b);
+    });
+  }
+  renderArticles("all");
+  document.querySelectorAll(".tab").forEach(function(t){
+    t.addEventListener("click", function(){
+      document.querySelectorAll(".tab").forEach(function(x){ x.setAttribute("aria-pressed","false"); });
+      t.setAttribute("aria-pressed","true");
+      renderArticles(t.getAttribute("data-filter"));
+    });
+  });
+  document.getElementById("dlgClose").addEventListener("click", function(){ dlg.close(); });
+
+  /* ---------- 合作表單 ---------- */
+  document.getElementById("coopForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var org = document.getElementById("coopOrg").value.trim();
+    var name = document.getElementById("coopName").value.trim();
+    var type = document.getElementById("coopType").value;
+    var msg = document.getElementById("coopMsg");
+    msg.textContent = "已收到示範邀約：" + org + "（" + name + "）— " + type + "。正式版送出後將進入包單系統後台待辦，並自動回覆確認信。";
+    msg.classList.add("show");
+  });
+
+  /* ---------- 包單系統 Demo ---------- */
+  var STAGES = ["接案諮詢","需求訪談","方案規劃","治喪執行","告別儀式","結案關懷"];
+  var FEE_CATALOG = [
+    {name:"禮儀服務費（全程協調）", price:36000},
+    {name:"個性化儀式設計", price:18000},
+    {name:"會場佈置與花藝", price:15000},
+    {name:"追思影片製作", price:8000},
+    {name:"司儀與樂師", price:12000},
+    {name:"寵物告別儀式設計", price:9000},
+    {name:"紀念品製作（份）", price:600},
+    {name:"接體與冰存協調", price:10000}
+  ];
+  var cases = [
+    { id:"A", title:"陳○○ 家屬 — 個性化告別式", meta:"案件編號 DEMO-A001（示範）・告別式主題：海邊的父親",
+      stage:2, paid:30000,
+      family:[["聯絡人","陳○○（長女）"],["聯絡電話","09xx-xxx-xxx（示範）"],["宗教信仰","無特定，儀式從簡而溫暖"],["特別備註","父親愛釣魚，會場以海岸為主題；播放生前錄音"]],
+      fees:[{i:0,q:1},{i:1,q:1},{i:2,q:1},{i:3,q:1},{i:6,q:50}] },
+    { id:"B", title:"林○○ — 毛孩「○○」寵物告別", meta:"案件編號 DEMO-B002（示範）・陪伴 15 年的貓家人",
+      stage:4, paid:9000,
+      family:[["聯絡人","林○○（飼主）"],["聯絡電話","09xx-xxx-xxx（示範）"],["儀式形式","小型家庭告別，孩子一同參與"],["特別備註","保留牠最愛的毯子與玩具做紀念佈置"]],
+      fees:[{i:5,q:1},{i:2,q:1},{i:6,q:10}] },
+    { id:"C", title:"王○○ 家屬 — 禮儀協調案", meta:"案件編號 DEMO-C003（示範）・佛教儀式，全程協調",
+      stage:1, paid:0,
+      family:[["聯絡人","王○○（長子）"],["聯絡電話","09xx-xxx-xxx（示範）"],["宗教信仰","佛教，誦經法會"],["特別備註","親友眾多，需協調座位與流程動線"]],
+      fees:[{i:0,q:1},{i:4,q:1},{i:7,q:1}] }
+  ];
+  var current = 0;
+
+  var caseListEl = document.getElementById("caseList");
+  var feeAddSelect = document.getElementById("feeAddSelect");
+  FEE_CATALOG.forEach(function(f, i){
+    var o = document.createElement("option");
+    o.value = i; o.textContent = f.name + "（" + fmt(f.price) + "）";
+    feeAddSelect.appendChild(o);
+  });
+
+  function renderCaseList(){
+    caseListEl.innerHTML = "";
+    cases.forEach(function(c, i){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "case-btn";
+      b.setAttribute("aria-pressed", i === current ? "true" : "false");
+      b.innerHTML = '<span class="ct"></span><span class="cd"></span><span class="stage-tag"></span>';
+      b.querySelector(".ct").textContent = c.title;
+      b.querySelector(".cd").textContent = "案件 " + c.id + "・示範資料";
+      b.querySelector(".stage-tag").textContent = STAGES[c.stage];
+      b.addEventListener("click", function(){ current = i; renderAll(); });
+      caseListEl.appendChild(b);
+    });
+  }
+
+  function renderDetail(){
+    var c = cases[current];
+    document.getElementById("caseTitle").textContent = c.title;
+    document.getElementById("caseMeta").textContent = c.meta;
+    document.getElementById("progressFill").style.width = ((c.stage + 1) / STAGES.length * 100) + "%";
+    var row = document.getElementById("stageRow");
+    row.innerHTML = "";
+    STAGES.forEach(function(s, i){
+      var d = document.createElement("div");
+      d.className = "stage" + (i < c.stage ? " done" : i === c.stage ? " now" : "");
+      d.innerHTML = '<span class="dot"></span>';
+      d.appendChild(document.createTextNode(s));
+      row.appendChild(d);
+    });
+    document.getElementById("stageBack").disabled = c.stage === 0;
+    document.getElementById("stageNext").disabled = c.stage === STAGES.length - 1;
+    document.getElementById("stageHint").textContent =
+      "目前階段：" + STAGES[c.stage] + "（" + (c.stage + 1) + " / " + STAGES.length + "）";
+
+    var kv = document.getElementById("familyKv");
+    kv.innerHTML = "";
+    c.family.forEach(function(pair){
+      var dt = document.createElement("dt"); dt.textContent = pair[0];
+      var dd = document.createElement("dd"); dd.textContent = pair[1];
+      kv.appendChild(dt); kv.appendChild(dd);
+    });
+
+    var feeRows = document.getElementById("feeRows");
+    feeRows.innerHTML = "";
+    var total = 0;
+    c.fees.forEach(function(f, idx){
+      var item = FEE_CATALOG[f.i];
+      total += item.price * f.q;
+      var r = document.createElement("div");
+      r.className = "fee-row";
+      r.innerHTML = '<span><span class="fname"></span><span class="funit"></span></span>' +
+        '<span class="qty"><button type="button" aria-label="減少數量">−</button>' +
+        '<span class="qv"></span><button type="button" aria-label="增加數量">＋</button></span>' +
+        '<span class="famt"></span>';
+      r.querySelector(".fname").textContent = item.name;
+      r.querySelector(".funit").textContent = "單價 " + fmt(item.price);
+      r.querySelector(".qv").textContent = f.q;
+      r.querySelector(".famt").textContent = fmt(item.price * f.q);
+      var btns = r.querySelectorAll(".qty button");
+      btns[0].addEventListener("click", function(){
+        if(f.q > 1){ f.q--; } else { c.fees.splice(idx, 1); }
+        renderDetail();
+      });
+      btns[1].addEventListener("click", function(){ f.q++; renderDetail(); });
+      feeRows.appendChild(r);
+    });
+    if(c.fees.length === 0){
+      feeRows.innerHTML = '<p style="color:var(--faint);font-size:.9rem">尚無費用項目，從下方新增。</p>';
+    }
+    document.getElementById("feeGrand").textContent = fmt(total);
+    var paidInput = document.getElementById("feePaid");
+    if(document.activeElement !== paidInput) paidInput.value = c.paid;
+    document.getElementById("feeBalance").textContent = fmt(Math.max(total - c.paid, 0));
+  }
+
+  function renderAll(){ renderCaseList(); renderDetail(); }
+  document.getElementById("stageNext").addEventListener("click", function(){
+    var c = cases[current];
+    if(c.stage < STAGES.length - 1){ c.stage++; renderAll(); }
+  });
+  document.getElementById("stageBack").addEventListener("click", function(){
+    var c = cases[current];
+    if(c.stage > 0){ c.stage--; renderAll(); }
+  });
+  document.getElementById("feeAddBtn").addEventListener("click", function(){
+    var i = parseInt(feeAddSelect.value, 10);
+    var c = cases[current];
+    var exist = null;
+    c.fees.forEach(function(f){ if(f.i === i) exist = f; });
+    if(exist){ exist.q++; } else { c.fees.push({i:i, q:1}); }
+    renderDetail();
+  });
+  document.getElementById("feePaid").addEventListener("input", function(e){
+    var v = parseInt(e.target.value, 10);
+    cases[current].paid = isNaN(v) || v < 0 ? 0 : v;
+    renderDetail();
+  });
+
+  renderAll();
+})();
+</script>
+<script>
+/* 輕量動畫：純 CSS + 一張小畫布，不使用外部函式庫 */
+(function(){
+  "use strict";
+  if(!document.documentElement.classList.contains("motion")) return;
+
+  /* ---------- 捲動浮現 ---------- */
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }
+    });
+  }, {rootMargin:"0px 0px -6% 0px"});
+  function reveal(el, delay){
+    el.style.setProperty("--d", (delay || 0) + "s");
+    el.classList.add("rv");
+    io.observe(el);
+  }
+  document.querySelectorAll(".kicker,.manifesto,section h2,.lead,.tabs,.demo-note,.coop-types,form.panel,.eval,.dash-shell").forEach(function(el){ reveal(el); });
+  document.querySelectorAll(".creds-in,.pillars,.svc-grid,.steps,.contact-grid").forEach(function(g){
+    Array.prototype.forEach.call(g.children, function(el, i){ reveal(el, i % 6 * .09); });
+  });
+  var cards = document.getElementById("articleCards");
+  function revealCards(){
+    Array.prototype.forEach.call(cards.children, function(el, i){ reveal(el, i % 3 * .08); });
+  }
+  revealCards();
+  new MutationObserver(revealCards).observe(cards, {childList:true});
+
+  /* 切換案件時淡入 */
+  var detail = document.querySelector(".case-detail");
+  detail.addEventListener("animationend", function(e){ if(e.target === detail) detail.classList.remove("swap"); });
+  new MutationObserver(function(){
+    detail.classList.remove("swap"); void detail.offsetWidth; detail.classList.add("swap");
+  }).observe(document.getElementById("caseTitle"), {childList:true});
+
+  /* ---------- 首屏：蓮花呼吸光、升向弦月的光點、水面漣漪 ---------- */
+  var cv = document.getElementById("heroFx"), box = cv.parentNode, ctx = cv.getContext("2d");
+  var IW = 1408, IH = 1760, W, H, S, OX, OY;
+  function size(){
+    var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    W = box.clientWidth; H = box.clientHeight;
+    cv.width = W * dpr; cv.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    /* 與圖片的 object-fit:cover、object-position:center 62% 對齊 */
+    var k = Math.max(W / IW, H / IH);
+    S = IW * k; OX = (W - S) / 2; OY = (H - IH * k) * .62;
+  }
+  function X(u){ return OX + u * S; }
+  function Y(v){ return OY + v * S * IH / IW; }
+  /* 圖中光帶的走向（圖片座標 0–1） */
+  var PATH = [[.503,.64],[.447,.526],[.405,.46],[.42,.387],[.457,.306],[.521,.24],[.6,.19],[.66,.15]];
+  function at(t){
+    var f = Math.min(Math.max(t, 0), .9999) * (PATH.length - 1), i = f | 0, r = f - i;
+    r = r * r * (3 - 2 * r);
+    return [PATH[i][0] + (PATH[i+1][0] - PATH[i][0]) * r, PATH[i][1] + (PATH[i+1][1] - PATH[i][1]) * r];
+  }
+  var dot = document.createElement("canvas"); dot.width = dot.height = 32;
+  var dc = dot.getContext("2d"), dg = dc.createRadialGradient(16,16,0,16,16,16);
+  dg.addColorStop(0,"rgba(255,240,195,1)"); dg.addColorStop(.18,"rgba(246,205,120,.85)"); dg.addColorStop(.42,"rgba(222,160,60,.22)"); dg.addColorStop(1,"rgba(200,130,40,0)");
+  dc.fillStyle = dg; dc.fillRect(0,0,32,32);
+  var R = Math.random, motes = [], stars = [], n;
+  for(n = 0; n < 38; n++) motes.push({t:R(), v:.035 + R()*.04, a:(R()-.5)*.11, p:R()*6.28, r:1.6 + R()*3});
+  for(n = 0; n < 22; n++) stars.push({x:.05 + R()*.9, y:.02 + R()*.42, p:R()*6.28, v:.6 + R()*1.2, r:1.2 + R()*1.8});
+  function spr(x, y, r, a){ ctx.globalAlpha = a; ctx.drawImage(dot, x - r, y - r, r * 2, r * 2); }
+  function draw(T, dt){
+    ctx.clearRect(0, 0, W, H);
+    ctx.globalCompositeOperation = "lighter";
+    var b = .5 + .5 * Math.sin(T * 1.1);
+    spr(X(.503), Y(.715), S * (.25 + .03 * b), .1 + .16 * b);
+    spr(X(.655), Y(.11), S * .13, .05 + .07 * (1 - b));
+    stars.forEach(function(s){ spr(X(s.x), Y(s.y), s.r * 1.6, .1 + .6 * Math.pow(.5 + .5 * Math.sin(T * s.v + s.p), 3)); });
+    motes.forEach(function(m){
+      m.t += m.v * dt; if(m.t > 1){ m.t = 0; m.a = (R() - .5) * .11; }
+      var q = at(m.t), w = Math.sin(m.t * 3.14);
+      spr(X(q[0] + m.a * w + Math.sin(T * .8 + m.p) * .008), Y(q[1]), m.r * 1.5, w * (.55 + .4 * Math.sin(T * 2 + m.p)));
+    });
+    /* 漣漪只畫在蓮花前方的水面 */
+    ctx.strokeStyle = "#eed49a"; ctx.lineWidth = 1;
+    for(var k = 0; k < 3; k++){
+      var u = (T * .11 + k / 3) % 1, rx = S * (.16 + .32 * u);
+      ctx.globalAlpha = .34 * Math.sin(u * 3.14) * (1 - u * .4);
+      ctx.beginPath(); ctx.ellipse(X(.503), Y(.795), rx, rx * .17, 0, .1, 3.04); ctx.stroke();
+    }
+    ctx.globalAlpha = 1; ctx.globalCompositeOperation = "source-over";
+  }
+  var last = 0, raf = 0, seen = false;
+  function loop(ms){
+    raf = requestAnimationFrame(loop);
+    if(ms - last < 32) return;              /* 約 30fps，省電 */
+    var dt = Math.min((ms - last) / 1000, .1); last = ms;
+    draw(ms / 1000, dt);
+  }
+  /* 離開畫面或切到其他分頁就停止 */
+  function sync(){
+    var run = seen && !document.hidden;
+    if(run && !raf) raf = requestAnimationFrame(loop);
+    if(!run && raf){ cancelAnimationFrame(raf); raf = 0; }
+  }
+  size();
+  new ResizeObserver(size).observe(box);
+  new IntersectionObserver(function(e){ seen = e[e.length - 1].isIntersecting; sync(); }).observe(box);
+  document.addEventListener("visibilitychange", sync);
+})();
+</script>
+</body>
+</html>
