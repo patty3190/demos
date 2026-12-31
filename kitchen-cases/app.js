@@ -98,12 +98,12 @@ function highlight(text, q) {
 
 function cardHTML(c, q) {
   const colors = COLOR_PARTS.filter(([k]) => c[k]).map(([k, label]) =>
-    `<div><dt>${label}</dt>${swatch(c[`${k}Tone`])}<dd>${highlight(c[k], q)}</dd></div>`).join("");
+    `<div data-k="${k}"><dt>${label}</dt>${swatch(c[`${k}Tone`])}<dd>${highlight(c[k], q)}</dd></div>`).join("");
   return `<a class="card" href="#case-${c.id}" data-id="${c.id}" style="view-transition-name:card-${c.id}">
     <div class="pic">${c.photos[0] ? `<img src="${esc(c.photos[0])}" alt="${esc(c.title)}完工照" loading="lazy">` : "照片整理中"}${c.sample ? `<span class="tag">示範資料</span>` : ""}</div>
     <div class="card-in">
       <p class="meta"><span>${esc(c.category)}</span><span>${c.photos.length} 張照片</span></p>
-      <h3>${esc(c.title)}</h3>
+      <h3 data-k="title">${esc(c.title)}</h3>
       <dl class="spec">${colors}</dl>
       <p class="more">看照片和用料 <i aria-hidden="true">→</i></p>
     </div></a>`;
@@ -167,12 +167,12 @@ function detailHTML(c) {
     ${n > 1 ? `<button type="button" class="arrow prev" data-step="-1" aria-label="上一張照片">‹</button><button type="button" class="arrow next" data-step="1" aria-label="下一張照片">›</button><span class="num">1 / ${n}</span>` : ""}</div>
     ${n > 1 ? `<div class="thumbs">${c.photos.map((p, i) => `<button type="button" data-shot="${i}" aria-pressed="${i === 0}" aria-label="看第 ${i + 1} 張照片"><img src="${esc(p)}" alt=""></button>`).join("")}</div>` : ""}` : ""}
   <div class="d-in">
-    <h2 id="d-title">${esc(c.title)}</h2>
+    <h2 id="d-title" data-k="title">${esc(c.title)}</h2>
     ${c.sample ? `<p class="sample">示範資料：圖庫照片，色號為示範用。</p>` : ""}
     <dl class="colors">${COLOR_PARTS.filter(([k]) => c[k]).map(([k, label]) =>
-      `<div class="color">${swatch(c[`${k}Tone`])}<div><dt>${label}</dt><dd>${esc(c[k])}</dd></div></div>`).join("")}</dl>
-    ${rows.length ? `<h3>用了哪些設備</h3><dl class="rows">${rows.map(([k, label]) => `<div><dt>${label}</dt><dd>${esc(c[k])}</dd></div>`).join("")}</dl>` : ""}
-    ${c.note ? `<h3>這個案子的特色</h3>${c.note.split(/\n{2,}/).map((p) => `<p>${esc(p)}</p>`).join("")}` : ""}
+      `<div class="color" data-k="${k}">${swatch(c[`${k}Tone`])}<div><dt>${label}</dt><dd>${esc(c[k])}</dd></div></div>`).join("")}</dl>
+    ${rows.length ? `<h3>用了哪些設備</h3><dl class="rows">${rows.map(([k, label]) => `<div data-k="${k}"><dt>${label}</dt><dd>${esc(c[k])}</dd></div>`).join("")}</dl>` : ""}
+    ${c.note ? `<div data-k="note"><h3>這個案子的特色</h3>${c.note.split(/\n{2,}/).map((p) => `<p>${esc(p)}</p>`).join("")}</div>` : ""}
     <div class="cta"><p>喜歡這個案例嗎？傳給廚具行，再告訴對方家裡的尺寸，就能照這個顏色和設備估價。</p>
       <div><a class="btn line" target="_blank" rel="noopener" href="https://line.me/R/share?text=${encodeURIComponent(share)}">用 LINE 傳這個案例</a>
       <button type="button" class="btn" data-copy>複製色號</button></div></div>
@@ -266,15 +266,23 @@ function drawAdmin(id) {
   editing = cases.find((c) => c.id === id) || null;
   const c = editing || { category: "廚房" };
   photos = editing ? [...editing.photos] : [];
+  pvMode = "page";
+  pvPhotos = pvLast = "";
   back.innerHTML = `
   <h1>${editing ? "編輯案例" : "新增一筆案例"}</h1>
-  <p class="lead">填好色號、放上照片、按發布，客人那一頁馬上看得到。欄位不用一次填完，沒填的不會顯示給客人看。</p>
+  <p class="lead">一邊填，一邊就能看到客人會看到的樣子。欄位不用一次填完，沒填的不會顯示給客人看。</p>
+  <div class="panes" role="group" aria-label="切換填寫與預覽"><button type="button" data-pane="edit" aria-pressed="true">填資料</button><button type="button" data-pane="view" aria-pressed="false">看預覽</button></div>
+  <div class="studio" data-show="edit">
   <form class="form" novalidate>
     <div class="fields">
       <div class="two">
         ${field("title", "案例標題（必填）", "例：板橋陳宅 L 型白色廚房", c.title, 80)}
         <div class="field"><label for="f-category">櫃子種類</label><select id="f-category" name="category">${CATEGORIES.map((n) => `<option${n === c.category ? " selected" : ""}>${n}</option>`).join("")}</select></div>
       </div>
+      <div><span class="lbl">完工照片</span>
+        <label class="drop"><b>＋ 上傳照片</b><span>可以一次選很多張，會自動縮小</span><input type="file" accept="image/*" multiple></label>
+        <div class="shots"></div>
+        <p class="hint">第一張會當封面，建議放看得到整個廚房的照片。</p></div>
       <div class="key"><div><h2>客人最常找的色號</h2><p>客人會用這裡的顏色和色號來找案例。</p></div>
         <div data-kitchen>${colorField("countertop", "檯面", "材質／色號，例：人造石／雪白 C-101", c)}</div>
         ${colorField("door", "門板", "材質／色號，例：結晶鋼烤／霧白 W-102", c)}
@@ -285,11 +293,13 @@ function drawAdmin(id) {
       <p class="err" role="alert" hidden></p>
       <div class="acts"><button class="btn main" type="submit">${editing ? "儲存修改" : "發布這個案例"}</button>${editing ? `<a class="btn" href="#admin">改成新增一筆</a>` : ""}</div>
     </div>
-    <div><span class="lbl">完工照片</span>
-      <label class="drop"><b>＋ 上傳照片</b><span>可以一次選很多張，會自動縮小</span><input type="file" accept="image/*" multiple></label>
-      <div class="shots"></div>
-      <p class="hint">第一張會當封面，建議放看得到整個廚房的照片。</p></div>
   </form>
+  <aside class="preview" aria-label="網頁預覽">
+    <div class="pv-bar"><strong>客人看到的樣子</strong>
+      <div class="pv-tabs" role="group" aria-label="預覽哪一頁"><button type="button" data-pv="page" aria-pressed="true">案例內頁</button><button type="button" data-pv="card" aria-pressed="false">列表卡片</button></div></div>
+    <div class="pv" tabindex="0" role="region" aria-label="預覽內容，可捲動"><div class="pv-in" inert></div></div>
+  </aside>
+  </div>
   <section class="list"><h2>已發布的案例（${cases.length}）</h2>
     ${cases.map((x) => `<div class="item" data-id="${x.id}">${x.photos[0] ? `<img src="${esc(x.photos[0])}" alt="">` : `<div class="none">無照片</div>`}
       <div><strong>${esc(x.title)}</strong><p>${esc([x.category + (x.sample ? "・示範資料" : ""), ...COLOR_PARTS.filter(([k]) => x[k]).map(([k, l]) => `${l} ${x[k]}`)].join("・"))}</p></div>
@@ -297,8 +307,48 @@ function drawAdmin(id) {
     <div class="note"><p>這是示範後台，不用登入就能試。新增的內容只存在這台裝置的瀏覽器，別人看不到；正式版會加上帳號密碼，並存到雲端。</p>
       <button type="button" class="link" data-reset>還原成原本的示範案例</button></div>
   </section>`;
-  drawShots();
   syncKitchen();
+  drawShots();
+}
+
+/* 即時預覽：直接用前台的版型畫，和發布後的樣子一致 */
+let pvMode = "page";
+let pvPhotos = "";
+let pvLast = "";
+function readForm() {
+  const data = Object.fromEntries([...new FormData($("form", back))].filter(([, v]) => typeof v === "string").map(([k, v]) => [k, v.trim()]));
+  if (data.category !== "廚房") for (const k of ["countertop", ...EQUIPMENT.map(([n]) => n)]) data[k] = "";
+  return data;
+}
+function drawPreview(changed = "") {
+  const box = $(".pv-in", back);
+  const c = { ...editing, ...readForm(), photos, id: editing?.id ?? 0 };
+  c.title ||= "案例標題會在這裡";
+  const next = document.createElement("div");
+  next.innerHTML = pvMode === "card" ? cardHTML(c, "") : detailHTML(c);
+  $("#d-title", next)?.removeAttribute("id");
+  $(".card", next)?.removeAttribute("style");
+  if (pvMode === "page" && !photos.length) $(".d-top", next).insertAdjacentHTML("afterend", `<div class="pic">照片會出現在這裡</div>`);
+  // 照片沒變就沿用原本的元素，打字時才不會閃
+  const sig = `${pvMode}|${photos.length}|${photos.map((p) => p.length + p.slice(-24)).join()}`;
+  if (sig === pvPhotos && box.childElementCount) {
+    for (const s of [".stage img", ".thumbs", ".pic img"]) {
+      const [a, b] = [$(s, box), $(s, next)];
+      if (a && b) b.replaceWith(a);
+    }
+  }
+  pvPhotos = sig;
+  box.replaceChildren(...next.childNodes);
+
+  // 正在填的欄位在預覽裡捲到看得見的地方，並閃一下
+  const part = changed.replace(/Tone$/, "");
+  const hit = part && $(`[data-k="${part}"]`, box);
+  if (!hit) { pvLast = ""; return; }
+  const view = $(".pv", back);
+  const [h, v] = [hit.getBoundingClientRect(), view.getBoundingClientRect()];
+  if (h.top < v.top + 80 || h.bottom > v.bottom - 20) view.scrollBy({ top: h.top - v.top - v.height / 3, behavior: calm.matches ? "auto" : "smooth" });
+  if (part !== pvLast) hit.classList.add("hit");
+  pvLast = part;
 }
 
 function syncKitchen() {
@@ -308,6 +358,7 @@ function syncKitchen() {
 function drawShots() {
   $(".shots", back).innerHTML = photos.map((p, i) =>
     `<div><img src="${esc(p)}" alt="第 ${i + 1} 張完工照">${i ? "" : "<em>封面</em>"}<button type="button" data-rm="${i}" aria-label="移除第 ${i + 1} 張照片"></button></div>`).join("");
+  drawPreview();
 }
 function fail(msg) {
   const p = $(".err", back);
@@ -340,9 +391,10 @@ async function addFiles(files) {
 }
 
 back.addEventListener("change", (e) => {
-  if (e.target.name === "category") syncKitchen();
+  if (e.target.name === "category") { syncKitchen(); drawPreview(); }
   if (e.target.type === "file") { addFiles([...e.target.files]); e.target.value = ""; }
 });
+back.addEventListener("input", (e) => { if (e.target.name && e.target.name !== "category") drawPreview(e.target.name); });
 for (const type of ["dragover", "dragleave", "drop"]) {
   back.addEventListener(type, (e) => {
     const zone = e.target.closest?.(".drop");
@@ -355,9 +407,8 @@ for (const type of ["dragover", "dragleave", "drop"]) {
 
 back.addEventListener("submit", async (e) => {
   e.preventDefault();
-  const data = Object.fromEntries([...new FormData(e.target)].filter(([, v]) => typeof v === "string").map(([k, v]) => [k, v.trim()]));
+  const data = readForm();
   if (!data.title) { fail("請先填案例標題，例如「板橋陳宅 L 型廚房」。"); $("[name=title]", back).focus(); return; }
-  if (data.category !== "廚房") for (const k of ["countertop", ...EQUIPMENT.map(([n]) => n)]) data[k] = "";
   const btn = $("[type=submit]", back);
   btn.disabled = true;
   const item = { ...editing, ...data, photos, id: editing?.id ?? Math.max(Date.now(), ...cases.map((c) => c.id + 1)) };
@@ -375,6 +426,15 @@ back.addEventListener("submit", async (e) => {
 back.addEventListener("click", async (e) => {
   const rm = e.target.closest("[data-rm]");
   if (rm) { photos.splice(Number(rm.dataset.rm), 1); return drawShots(); }
+  const pv = e.target.closest("[data-pv]");
+  const pane = e.target.closest("[data-pane]");
+  if (pv || pane) {
+    const b = pv || pane;
+    b.parentElement.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b));
+    if (pv) { pvMode = pv.dataset.pv; drawPreview(); $(".pv", back).scrollTop = 0; }
+    else { $(".studio", back).dataset.show = pane.dataset.pane; $(".panes", back).scrollIntoView({ block: "nearest" }); }
+    return;
+  }
   const del = e.target.closest("[data-del], [data-reset]");
   if (!del) return;
   if (!del.dataset.sure) {
