@@ -43,7 +43,7 @@ button{cursor:pointer}
 .bar{border-bottom:1px solid var(--border);padding-inline:max(0px,calc(50% - 540px))}
 body:has(#front[hidden]) .bar{display:none}
 footer .brands{border:1px solid var(--border);border-radius:18px;overflow:hidden;max-width:620px;margin:0 auto 14px}
-.shop span{display:inline-block}
+[data-t]{white-space:pre-line}
 .shop{color:var(--text);font-weight:700;font-size:1rem;margin-bottom:10px}
 
 
@@ -190,6 +190,9 @@ dialog:focus{outline:none}
 /* 後台 */
 #back{padding-block:30px 60px}
 #back h1{font-size:2rem}
+.tabs{display:flex;gap:28px;border-bottom:1px solid var(--border);margin-bottom:26px}
+.tabs a{min-height:52px;display:grid;place-items:center;color:var(--dim);text-decoration:none;font-weight:700;font-size:1.08rem;border-bottom:4px solid transparent;margin-bottom:-1px}
+.tabs a[aria-current=page]{color:var(--text);border-color:var(--accent)}
 .lead{color:var(--dim);max-width:40em;margin-top:6px}
 #back.wrap,body:has(#back:not([hidden])) .top-in{max-width:1240px}
 .studio{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:40px;margin-top:26px;align-items:start}
@@ -205,7 +208,12 @@ dialog:focus{outline:none}
 .pv .stage img{height:auto;aspect-ratio:4/3}
 .pv .d-in{padding:20px 22px 28px}.pv .d-in h2{font-size:1.6rem}
 .pv .cta .btn{width:100%}
-.hit{animation:hit 1.1s ease-out}
+.pv .hero{margin:0;border-radius:0}.pv .hero *,.pv .steps>div{animation:none}
+.pv .hero img{height:400px}.pv .hero-text{padding:90px 22px 22px}.pv h1{font-size:1.6rem!important}
+.pv-finder{padding:22px}.pv-finder h2{font-size:1.35rem}.pv-finder p{color:var(--dim);font-size:.9rem}
+.pv .cta{margin:0 18px 22px}
+.pv .steps{grid-template-columns:1fr;gap:18px;margin:0 18px;padding:24px}.pv footer{margin:26px 18px 0;padding-bottom:26px}
+.pv .hero .hit,.hit{animation:hit 1.1s ease-out}
 .panes{display:none}
 .fields{display:grid;gap:22px;align-content:start}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px}

@@ -32,20 +32,42 @@ const db = {
       });
     } finally { d.close(); }
   },
-  load() { return this.run("readonly", (s) => s.get("cases")); },
-  save(v) { return this.run("readwrite", (s) => s.put(v, "cases")); },
-  reset() { return this.run("readwrite", (s) => s.delete("cases")); },
+  load(key) { return this.run("readonly", (s) => s.get(key)); },
+  save(key, v) { return this.run("readwrite", (s) => s.put(v, key)); },
+  reset(key) { return this.run("readwrite", (s) => s.delete(key)); },
 };
 
 let cases = SEED_CASES;
 const filter = { countertop: "", door: "", cat: "全部", q: "" };
 
 async function commit(next) {
-  await db.save(next); // 存成功才換掉畫面上的資料
+  await db.save("cases", next); // 存成功才換掉畫面上的資料
   cases = next;
   drawFilters();
   drawGrid();
 }
+
+/* ---------- 網頁文字：預設值就是 index.html 裡寫的字 ---------- */
+const TEXT_FIELDS = [
+  ["最上面的大圖", [["heroTop", "小字"], ["heroTitle", "大標題", 2], ["heroText", "說明", 3]]],
+  ["找顏色", [["finderTitle", "標題"]]],
+  ["怎麼使用（三個步驟）", [["step1Title", "第一步標題"], ["step1Text", "第一步說明", 2], ["step2Title", "第二步標題"], ["step2Text", "第二步說明", 2], ["step3Title", "第三步標題"], ["step3Text", "第三步說明", 3]]],
+  ["每個案例最下面", [["ctaText", "邀請客人聯絡的話", 3]]],
+  ["網頁最下面", [["shop", "店家介紹", 2], ["footer", "說明", 3]]],
+];
+const DEFAULT_TEXT = {
+  ctaText: "喜歡這個案例嗎？用 LINE 傳給我們，我們就能依照這個顏色和設備跟您討論與估價。",
+  lineId: "", // 店家 LINE 官方帳號 ID，例：@abc123。留空時會讓客人自己選聊天室
+};
+document.querySelectorAll("[data-t]").forEach((el) => { DEFAULT_TEXT[el.dataset.t] = el.textContent; });
+let text = { ...DEFAULT_TEXT };
+
+function applyText(root, t) {
+  root.querySelectorAll("[data-t]").forEach((el) => { el.textContent = t[el.dataset.t]; });
+}
+const lineUrl = (msg) => (text.lineId
+  ? `https://line.me/R/oaMessage/${encodeURIComponent(text.lineId)}/?${encodeURIComponent(msg)}`
+  : `https://line.me/R/share?text=${encodeURIComponent(msg)}`);
 
 /* ---------- 動畫輔助 ---------- */
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
@@ -179,8 +201,8 @@ function detailHTML(c) {
       `<div class="color" data-k="${k}">${swatch(c[`${k}Tone`])}<div><dt>${label}</dt><dd>${esc(c[k])}</dd></div></div>`).join("")}</dl>
     ${rows.length ? `<div class="h-row"><h3>用了哪些設備</h3>${edit("-equip", "修改用了哪些設備")}</div><dl class="rows">${rows.map(([k, label, v]) => `<div data-k="${k}"><dt>${esc(label)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>` : ""}
     ${c.note ? `<div data-k="note"><div class="h-row"><h3>這個案子的特色</h3>${edit("-note", "修改這個案子的特色")}</div>${c.note.split(/\n{2,}/).map((p) => `<p>${esc(p)}</p>`).join("")}</div>` : ""}
-    <div class="cta"><p>喜歡這個案例嗎？傳給廚具行，再告訴對方家裡的尺寸，就能照這個顏色和設備估價。</p>
-      <div><a class="btn line" target="_blank" rel="noopener" href="https://line.me/R/share?text=${encodeURIComponent(share)}">用 LINE 傳這個案例</a>
+    <div class="cta"><p data-t="ctaText">${esc(text.ctaText)}</p>
+      <div><a class="btn line" target="_blank" rel="noopener" href="${esc(lineUrl(share))}">用 LINE 傳給我們</a>
       <button type="button" class="btn" data-copy>複製色號</button></div></div>
   </div>`;
 }
@@ -276,13 +298,68 @@ function extraRow(x = {}) {
 const readExtra = (root) => [...root.querySelectorAll(".extra")]
   .map((r) => ({ label: $("[data-x=label]", r).value.trim(), value: $("[data-x=value]", r).value.trim() }));
 
+const adminTabs = (on) => `<nav class="tabs" aria-label="後台項目">
+  <a href="#admin"${on === "cases" ? ' aria-current="page"' : ""}>案例</a><a href="#admin-text"${on === "text" ? ' aria-current="page"' : ""}>網頁文字</a></nav>`;
+
+function drawTextAdmin() {
+  editing = null;
+  back.innerHTML = `${adminTabs("text")}
+  <h1>修改網頁文字</h1>
+  <p class="lead">改字時，預覽會馬上跟著變。想換行的地方按 Enter 就可以。</p>
+  <div class="panes" role="group" aria-label="切換填寫與預覽"><button type="button" data-pane="edit" aria-pressed="true">改文字</button><button type="button" data-pane="view" aria-pressed="false">看預覽</button></div>
+  <div class="studio" data-show="edit">
+  <form class="form" data-form="text" novalidate><div class="fields">
+    <div class="key"><div><h2>LINE 官方帳號</h2><p>填好後，客人按「用 LINE 傳給我們」會直接開啟您店裡的聊天室。</p></div>
+      ${field("lineId", "官方帳號 ID", "例：@abc123", text.lineId, 80)}</div>
+    ${TEXT_FIELDS.map(([title, list]) => `<div class="block"><h2>${title}</h2>${list.map(([k, label, rows]) => (rows
+      ? `<div class="field"><label for="f-${k}">${label}</label><textarea id="f-${k}" name="${k}" rows="${rows}" maxlength="300">${esc(text[k])}</textarea></div>`
+      : field(k, label, "", text[k], 60))).join("")}</div>`).join("")}
+    <p class="err" role="alert" hidden></p>
+    <div class="acts"><button class="btn main" type="submit">儲存文字</button></div>
+    <div class="note"><p>示範版改的字只存在這台裝置，別人打開網頁還是原本的字。</p><button type="button" class="link" data-reset="text">還原成原本的文字</button></div>
+  </div></form>
+  <aside class="preview" aria-label="網頁預覽"><div class="pv-bar"><strong>客人看到的樣子</strong></div>
+    <div class="pv" tabindex="0" role="region" aria-label="預覽內容，可捲動"><div class="pv-in" inert></div></div></aside>
+  </div>`;
+  const box = $(".pv-in", back);
+  const finder = document.createElement("div");
+  finder.className = "pv-finder";
+  finder.innerHTML = `<h2 data-t="finderTitle"></h2><p>（檯面、門板的顏色按鈕）</p>`;
+  const cta = document.createElement("div");
+  cta.className = "cta";
+  cta.innerHTML = `<p data-t="ctaText"></p><div><span class="btn line">用 LINE 傳給我們</span></div>`;
+  box.append($("#front .hero").cloneNode(true), finder, cta, $("#front .steps").cloneNode(true), $("#front footer").cloneNode(true));
+  drawTextPreview();
+}
+function readText() {
+  return { ...text, ...Object.fromEntries([...new FormData($("form", back))].map(([k, v]) => [k, v.replace(/\r\n/g, "\n").trim()])) };
+}
+function drawTextPreview(changed) {
+  applyText($(".pv-in", back), readText());
+  const hit = changed && $(`[data-t="${changed}"]`, back);
+  if (hit) reveal(hit, changed);
+}
+async function saveText() {
+  const next = readText();
+  // 貼上整串 line.me 網址也可以，取出裡面的 @ID
+  const id = decodeURIComponent(next.lineId.match(/line\.me\/.*?((?:@|%40)[\w.-]+)/i)?.[1] || next.lineId);
+  next.lineId = id && !id.startsWith("@") ? `@${id}` : id;
+  if (next.lineId && !/^@[\w.-]+$/.test(next.lineId)) { fail("LINE 官方帳號 ID 的格式不對，請填像 @abc123 這樣的 ID。"); $("[name=lineId]", back).focus(); return; }
+  try { await db.save("text", next); } catch { fail("沒有存成功，請再試一次。"); return; }
+  fail("");
+  text = next;
+  $("[name=lineId]", back).value = next.lineId;
+  applyText($("#front"), text);
+  toast("文字已儲存");
+}
+
 function drawAdmin(id) {
   editing = cases.find((c) => c.id === id) || null;
   const c = editing || { category: "廚房" };
   photos = editing ? [...editing.photos] : [];
   pvMode = "page";
   pvPhotos = pvLast = "";
-  back.innerHTML = `
+  back.innerHTML = `${adminTabs("cases")}
   <h1>${editing ? "編輯案例" : "新增一筆案例"}</h1>
   <p class="lead">一邊填，一邊就能看到客人會看到的樣子。欄位不用一次填完，沒填的不會顯示給客人看。</p>
   <div class="panes" role="group" aria-label="切換填寫與預覽"><button type="button" data-pane="edit" aria-pressed="true">填資料</button><button type="button" data-pane="view" aria-pressed="false">看預覽</button></div>
@@ -364,10 +441,16 @@ function drawPreview(changed = "") {
   const part = changed.replace(/Tone$/, "");
   const hit = part && $(`[data-k="${part}"]`, box);
   if (!hit) { pvLast = ""; return; }
+  reveal(hit, part);
+}
+function reveal(hit, part) {
   const view = $(".pv", back);
   const [h, v] = [hit.getBoundingClientRect(), view.getBoundingClientRect()];
   if (h.top < v.top + 80 || h.bottom > v.bottom - 20) view.scrollBy({ top: h.top - v.top - v.height / 3, behavior: calm.matches ? "auto" : "smooth" });
-  if (part !== pvLast) hit.classList.add("hit");
+  if (part !== pvLast) {
+    $(".hit", view)?.classList.remove("hit");
+    hit.classList.add("hit");
+  }
   pvLast = part;
 }
 
@@ -421,7 +504,9 @@ back.addEventListener("input", (e) => {
   const before = rows.slice(0, rows.indexOf(row)).filter((r) => $("[data-x=value]", r).value.trim()).length;
   drawPreview(`extra${before}`);
 });
-back.addEventListener("input", (e) => { if (e.target.name && e.target.name !== "category") drawPreview(e.target.name); });
+back.addEventListener("input", (e) => { if ($("[data-form=text]", back)) drawTextPreview(e.target.name);
+  else if (e.target.name && e.target.name !== "category") drawPreview(e.target.name);
+});
 for (const type of ["dragover", "dragleave", "drop"]) {
   back.addEventListener(type, (e) => {
     const zone = e.target.closest?.(".drop");
@@ -434,6 +519,7 @@ for (const type of ["dragover", "dragleave", "drop"]) {
 
 back.addEventListener("submit", async (e) => {
   e.preventDefault();
+  if (e.target.dataset.form === "text") return saveText();
   const data = readForm();
   if (readExtra(back).some((x) => x.label && !x.value)) { fail("有一項新增的設備只填了名稱，請補上內容，或按「移除」。"); return; }
   if (!data.title) { fail("請先填案例標題，例如「板橋陳宅 L 型廚房」。"); $("[name=title]", back).focus(); return; }
@@ -482,8 +568,15 @@ back.addEventListener("click", async (e) => {
     return;
   }
   try {
+    if (del.dataset.reset === "text") {
+      await db.reset("text");
+      text = { ...DEFAULT_TEXT };
+      applyText($("#front"), text);
+      drawTextAdmin();
+      return toast("已還原");
+    }
     if (del.matches("[data-reset]")) {
-      await db.reset();
+      await db.reset("cases");
       cases = SEED_CASES;
       drawFilters();
       drawGrid();
@@ -505,7 +598,7 @@ back.addEventListener("click", async (e) => {
 let frontScroll = 0;
 let view = null;
 function route(e) {
-  const [, name, id, part] = location.hash.match(/^#(admin|case)(?:-(\d+))?(?:-(equip|note))?$/) || [];
+  const [, name, id, part] = location.hash.match(/^#(admin|case)(?:-(\d+))?(?:-(equip|note|text))?$/) || [];
   const next = name === "admin" ? "admin" : "front";
   const fromList = Boolean(e) && view === "front"; // 從後台過來的，關掉時要回列表，不是回後台
   if (next !== view) {
@@ -518,7 +611,7 @@ function route(e) {
   }
   if (next === "admin") {
     if (dlg.open) dlg.close();
-    drawAdmin(Number(id));
+    if (part === "text") drawTextAdmin(); else drawAdmin(Number(id));
     if (e) scrollTo(0, 0);
     // 從案例內頁按「修改」進來，直接帶到那一塊
     const block = part && $(`[data-part=${part}]`, back);
@@ -530,7 +623,11 @@ function route(e) {
 }
 
 (async () => {
-  try { cases = (await db.load()) || SEED_CASES; } catch { /* 無法存取時用內建案例 */ }
+  try {
+    cases = (await db.load("cases")) || SEED_CASES;
+    text = { ...DEFAULT_TEXT, ...(await db.load("text")) };
+    applyText($("#front"), text);
+  } catch { /* 無法存取時用內建案例 */ }
   drawFilters();
   drawGrid();
   addEventListener("hashchange", route);

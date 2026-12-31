@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <meta name="robots" content="noindex">
 <title>天泉範例頁面 for Ruru</title>
-<meta name="description" content="看完工照，找檯面和門板色號。看到喜歡的，用 LINE 傳給廚具行就能開始談。">
+<meta name="description" content="看完工照，找檯面和門板色號。看到喜歡的，用 LINE 傳給我們就能開始談。">
 <meta property="og:title" content="天泉範例頁面 for Ruru">
 <meta property="og:description" content="看完工照，找檯面和門板色號。">
 <meta property="og:image" content="https://patty3190.github.io/demos/kitchen-cases/img/hero.jpg">
@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 <div id="intro" aria-hidden="true">
@@ -55,14 +55,15 @@ window.introDone = new Promise((done) => {
   <section class="hero">
     <img src="img/hero.jpg" alt="L 型白色廚房完工全景" width="1206" height="905" fetchpriority="high">
     <div class="hero-text">
-      <p>想換廚房、做系統櫃，先看看別人家</p>
-      <h1>看到喜歡的廚房，<br>檯面門板色號都在這裡</h1>
-      <p>每個案例都有完工照，也寫清楚用了什麼。喜歡哪一間，用 LINE 傳給廚具行就能開始談。</p>
+      <p data-t="heroTop">想換廚房、做系統櫃，先看看別人家</p>
+      <h1 data-t="heroTitle">看到喜歡的廚房，
+檯面門板色號都在這裡</h1>
+      <p data-t="heroText">每個案例都有完工照，也寫清楚用了什麼。喜歡哪一間，用 LINE 傳給我們就能開始談。</p>
     </div>
   </section>
 
   <section class="finder" aria-labelledby="finder-title">
-    <h2 id="finder-title">你想找什麼顏色？</h2>
+    <h2 id="finder-title" data-t="finderTitle">您想找什麼顏色？</h2>
     <div class="tone-row" id="tones-countertop"></div>
     <div class="tone-row" id="tones-door"></div>
     <label class="search">
@@ -79,14 +80,15 @@ window.introDone = new Promise((done) => {
   </section>
 
   <section class="steps" aria-label="怎麼使用">
-    <div><h3>先挑顏色</h3><p>點檯面或門板的顏色，就會看到用那個顏色做好的案例。</p></div>
-    <div><h3>再看完工照</h3><p>點進案例看照片，檯面、門板、水槽、爐具用了什麼都有寫。</p></div>
-    <div><h3>傳給廚具行</h3><p>按一下用 LINE 傳出去，再告訴對方家裡尺寸，就能照這個估價。</p></div>
+    <div><h3 data-t="step1Title">先挑顏色</h3><p data-t="step1Text">點檯面或門板的顏色，就會看到用那個顏色做好的案例。</p></div>
+    <div><h3 data-t="step2Title">再看完工照</h3><p data-t="step2Text">點進案例看照片，檯面、門板、水槽、爐具用了什麼都有寫。</p></div>
+    <div><h3 data-t="step3Title">傳給我們</h3><p data-t="step3Text">選取好您心儀的項目傳送給我們，我們就能依照這些跟您進行討論與估價。</p></div>
   </section>
   <footer>
     <div class="brands"><div><img class="logo" src="img/logo-cj.webp" alt="晨家系統櫃 CJ Studio" width="960" height="226"></div><div><img class="logo" src="img/logo-jst.webp" alt="家思特廚具 jst Kitchen" width="960" height="204"></div></div>
-    <p class="shop"><span>晨家系統櫃與家思特廚具，</span><span>同一個門市為您服務</span></p>
-    <p>這是案例網站的示範。標示「示範資料」的案例使用圖庫照片與示範色號，正式版會換成您提供的真實案例與聯絡方式。</p>
+    <p class="shop" data-t="shop">晨家系統櫃與家思特廚具，
+同一個門市為您服務</p>
+    <p data-t="footer">這是案例網站的示範。標示「示範資料」的案例使用圖庫照片與示範色號，正式版會換成您提供的真實案例與聯絡方式。</p>
   </footer>
 </main>
 
@@ -94,7 +96,7 @@ window.introDone = new Promise((done) => {
 <dialog id="detail" tabindex="-1" autofocus aria-labelledby="d-title"></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 
-<script src="cases.js?v=5"></script>
-<script src="app.js?v=5"></script>
+<script src="cases.js?v=6"></script>
+<script src="app.js?v=6"></script>
 </body>
 </html>
