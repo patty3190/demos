@@ -14,9 +14,28 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
+<div id="intro" aria-hidden="true">
+  <div class="door"><img class="logo" src="img/logo-cj.webp" alt="" width="960" height="226"></div>
+  <div class="door"><img class="logo" src="img/logo-jst.webp" alt="" width="960" height="204"></div>
+</div>
+<script>
+// 載入動畫：兩扇櫃門各放一個 logo，拉開後露出網頁。logo 最多等 1.2 秒。
+window.introDone = new Promise((done) => {
+  const el = document.getElementById("intro");
+  const end = () => { el.remove(); done(); };
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return end();
+  document.documentElement.classList.add("intro");
+  const logos = [...el.querySelectorAll("img")].map((i) => i.decode().catch(() => {}));
+  Promise.race([Promise.all(logos), new Promise((r) => setTimeout(r, 1200))]).then(() => {
+    el.classList.add("go");
+    document.documentElement.classList.add("go");
+    setTimeout(end, 2050);
+  });
+});
+</script>
 <header class="top">
   <div class="wrap top-in">
     <a class="brand" href="#">
@@ -31,6 +50,7 @@
 </header>
 
 <main id="front" class="wrap">
+  <div class="brands"><img class="logo" src="img/logo-cj.webp" alt="晨家系統櫃 CJ Studio" width="960" height="226"><img class="logo" src="img/logo-jst.webp" alt="家思特廚具 jst Kitchen" width="960" height="204"></div>
   <section class="hero">
     <img src="img/hero.jpg" alt="L 型白色廚房完工全景" width="1206" height="905" fetchpriority="high">
     <div class="hero-text">
@@ -62,14 +82,18 @@
     <div><h3>再看完工照</h3><p>點進案例看照片，檯面、門板、水槽、爐具用了什麼都有寫。</p></div>
     <div><h3>傳給廚具行</h3><p>按一下用 LINE 傳出去，再告訴對方家裡尺寸，就能照這個估價。</p></div>
   </section>
-  <footer>這是案例網站的示範。標示「示範資料」的案例使用圖庫照片與示範色號，正式版會換成您提供的真實案例與聯絡方式。</footer>
+  <footer>
+    <div class="brands"><img class="logo" src="img/logo-cj.webp" alt="晨家系統櫃 CJ Studio" width="960" height="226"><img class="logo" src="img/logo-jst.webp" alt="家思特廚具 jst Kitchen" width="960" height="204"></div>
+    <p class="shop"><span>晨家系統櫃與家思特廚具，</span><span>同一個門市為您服務</span></p>
+    <p>這是案例網站的示範。標示「示範資料」的案例使用圖庫照片與示範色號，正式版會換成您提供的真實案例與聯絡方式。</p>
+  </footer>
 </main>
 
 <main id="back" class="wrap" hidden></main>
 <dialog id="detail" tabindex="-1" autofocus aria-labelledby="d-title"></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 
-<script src="cases.js?v=3"></script>
-<script src="app.js?v=3"></script>
+<script src="cases.js?v=4"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>

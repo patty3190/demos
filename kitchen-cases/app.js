@@ -533,6 +533,8 @@ function route(e) {
   try { cases = (await db.load()) || SEED_CASES; } catch { /* 無法存取時用內建案例 */ }
   drawFilters();
   drawGrid();
-  route();
   addEventListener("hashchange", route);
+  // 直接開案例連結時，等櫃門拉開再打開案例
+  if (location.hash.startsWith("#case")) await window.introDone;
+  route();
 })();
