@@ -60,8 +60,8 @@ const DEFAULT_TEXT = {
   lineId: "@184kzilf", // 店家 LINE 官方帳號 ID
   phone: "02-2434-6898",
   address: "基隆市安樂區基金一路214-4號",
-  fbCj: "", // 晨家系統櫃 Facebook
-  fbJst: "", // 家思特廚具 Facebook
+  fbCj: "https://www.facebook.com/share/1CWAKyZx4d/", // 晨家系統櫃 Facebook
+  fbJst: "https://www.facebook.com/share/19QFTFdwTx/", // 家思特廚具 Facebook
 };
 document.querySelectorAll("[data-t]").forEach((el) => { DEFAULT_TEXT[el.dataset.t] = el.textContent; });
 let text = { ...DEFAULT_TEXT };
