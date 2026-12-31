@@ -42,6 +42,8 @@ button{cursor:pointer}
 /* 頁首下方左右滿版，像兩扇並排的櫃門；後台不顯示 */
 .bar{border-bottom:1px solid var(--border);padding-inline:max(0px,calc(50% - 540px))}
 body:has(#front[hidden]) .bar{display:none}
+.contact{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:4px 0 22px;font-size:1rem}
+.btn.fb{background:#0866ff;border-color:#0866ff;color:#fff}
 footer .brands{border:1px solid var(--border);border-radius:18px;overflow:hidden;max-width:620px;margin:0 auto 14px}
 [data-t]{white-space:pre-line}
 .shop{color:var(--text);font-weight:700;font-size:1rem;margin-bottom:10px}

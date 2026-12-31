@@ -47,7 +47,7 @@ async function commit(next) {
   drawGrid();
 }
 
-/* ---------- 網頁文字：預設值就是 index.html 裡寫的字 ---------- */
+/* ---------- 網頁文字與聯絡方式：預設值就是 index.html 裡寫的字 ---------- */
 const TEXT_FIELDS = [
   ["最上面的大圖", [["heroTop", "小字"], ["heroTitle", "大標題", 2], ["heroText", "說明", 3]]],
   ["找顏色", [["finderTitle", "標題"]]],
@@ -57,15 +57,23 @@ const TEXT_FIELDS = [
 ];
 const DEFAULT_TEXT = {
   ctaText: "喜歡這個案例嗎？用 LINE 傳給我們，我們就能依照這個顏色和設備跟您討論與估價。",
-  lineId: "", // 店家 LINE 官方帳號 ID，例：@abc123。留空時會讓客人自己選聊天室
+  lineId: "@184kzilf", // 店家 LINE 官方帳號 ID
+  fbCj: "", // 晨家系統櫃 Facebook
+  fbJst: "", // 家思特廚具 Facebook
 };
 document.querySelectorAll("[data-t]").forEach((el) => { DEFAULT_TEXT[el.dataset.t] = el.textContent; });
 let text = { ...DEFAULT_TEXT };
 
+const addFriendUrl = (id) => `https://line.me/R/ti/p/${encodeURIComponent(id)}`;
 function applyText(root, t) {
+  const line = root.querySelector("[data-line]");
+  if (line) { line.hidden = !t.lineId; line.href = addFriendUrl(t.lineId); }
+  root.querySelectorAll("[data-fb]").forEach((a) => { const url = t[a.dataset.fb]; a.hidden = !url; if (url) a.href = url; });
   root.querySelectorAll("[data-t]").forEach((el) => { el.textContent = t[el.dataset.t]; });
 }
-const lineUrl = (msg) => (text.lineId
+// 直接開店家聊天室並帶入文字，只有手機版 LINE 支援；電腦上改開加好友頁，並先複製好文字
+const isPhone = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+const lineUrl = (msg) => (text.lineId && !isPhone ? addFriendUrl(text.lineId) : text.lineId
   ? `https://line.me/R/oaMessage/${encodeURIComponent(text.lineId)}/?${encodeURIComponent(msg)}`
   : `https://line.me/R/share?text=${encodeURIComponent(msg)}`);
 
@@ -267,7 +275,9 @@ dlg.addEventListener("click", async (e) => {
   const pick = e.target.closest("[data-shot]");
   if (step) showShot(shot + Number(step.dataset.step));
   else if (pick) showShot(Number(pick.dataset.shot));
-  else if (e.target.closest("[data-copy]")) {
+  else if (e.target.closest(".btn.line") && text.lineId && !isPhone) {
+    navigator.clipboard?.writeText(shareText(current)).then(() => toast("案例內容已複製，可以貼到 LINE 給我們"), () => {});
+  } else if (e.target.closest("[data-copy]")) {
     try { await navigator.clipboard.writeText(shareText(current)); toast("已複製，可以貼到 LINE"); }
     catch { toast("沒有複製成功，請改用 LINE 傳送"); }
   }
@@ -309,8 +319,10 @@ function drawTextAdmin() {
   <div class="panes" role="group" aria-label="切換填寫與預覽"><button type="button" data-pane="edit" aria-pressed="true">改文字</button><button type="button" data-pane="view" aria-pressed="false">看預覽</button></div>
   <div class="studio" data-show="edit">
   <form class="form" data-form="text" novalidate><div class="fields">
-    <div class="key"><div><h2>LINE 官方帳號</h2><p>填好後，客人按「用 LINE 傳給我們」會直接開啟您店裡的聊天室。</p></div>
-      ${field("lineId", "官方帳號 ID", "例：@abc123", text.lineId, 80)}</div>
+    <div class="key"><div><h2>聯絡方式</h2><p>填好後，客人按「用 LINE 傳給我們」會直接開啟您店裡的聊天室。沒填的就不會顯示。</p></div>
+      ${field("lineId", "LINE 官方帳號 ID", "例：@abc123", text.lineId, 80)}
+      ${field("fbCj", "晨家系統櫃 Facebook 網址", "https://www.facebook.com/…", text.fbCj, 300)}
+      ${field("fbJst", "家思特廚具 Facebook 網址", "https://www.facebook.com/…", text.fbJst, 300)}</div>
     ${TEXT_FIELDS.map(([title, list]) => `<div class="block"><h2>${title}</h2>${list.map(([k, label, rows]) => (rows
       ? `<div class="field"><label for="f-${k}">${label}</label><textarea id="f-${k}" name="${k}" rows="${rows}" maxlength="300">${esc(text[k])}</textarea></div>`
       : field(k, label, "", text[k], 60))).join("")}</div>`).join("")}
@@ -344,7 +356,10 @@ async function saveText() {
   // 貼上整串 line.me 網址也可以，取出裡面的 @ID
   const id = decodeURIComponent(next.lineId.match(/line\.me\/.*?((?:@|%40)[\w.-]+)/i)?.[1] || next.lineId);
   next.lineId = id && !id.startsWith("@") ? `@${id}` : id;
-  if (next.lineId && !/^@[\w.-]+$/.test(next.lineId)) { fail("LINE 官方帳號 ID 的格式不對，請填像 @abc123 這樣的 ID。"); $("[name=lineId]", back).focus(); return; }
+  if (next.lineId && !/^@[\w.-]+$/.test(next.lineId)) { fail("LINE 官方帳號 ID 的格式不對，請填像 @abc123 這樣的 ID，不能用 lin.ee 短網址。"); $("[name=lineId]", back).focus(); return; }
+  for (const k of ["fbCj", "fbJst"]) {
+    if (next[k] && !/^https:\/\/([\w-]+\.)?(facebook\.com|fb\.com|fb\.me)\//.test(next[k])) { fail("Facebook 網址不對，請貼上 https://www.facebook.com/ 開頭的網址。"); $(`[name=${k}]`, back).focus(); return; }
+  }
   try { await db.save("text", next); } catch { fail("沒有存成功，請再試一次。"); return; }
   fail("");
   text = next;
@@ -626,6 +641,7 @@ function route(e) {
   try {
     cases = (await db.load("cases")) || SEED_CASES;
     text = { ...DEFAULT_TEXT, ...(await db.load("text")) };
+    for (const k of ["lineId", "fbCj", "fbJst"]) text[k] ||= DEFAULT_TEXT[k]; // 先前存過文字、但當時還沒有聯絡方式的裝置
     applyText($("#front"), text);
   } catch { /* 無法存取時用內建案例 */ }
   drawFilters();
