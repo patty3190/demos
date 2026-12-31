@@ -34,15 +34,18 @@ button{cursor:pointer}
 .switch a{padding:0 18px;min-height:46px;display:grid;place-items:center;color:var(--dim);text-decoration:none;font-weight:500;font-size:.92rem;white-space:nowrap;transition:background .25s,color .25s}
 .switch a[aria-current=page]{background:var(--accent);color:var(--on-accent)}
 
-/* 兩家店的 logo */
-.brands{display:flex;justify-content:center;align-items:center;gap:clamp(16px,5vw,64px);padding:20px 0 2px}
-.brands .logo{width:min(44%,290px);height:auto}
-footer .brands{padding:6px 0 12px}
-footer .brands .logo{width:min(42%,230px)}
+/* 兩家店的 logo：有黑字，所以深色模式也用淺色底，不改 logo 原色 */
+.brands{display:grid;grid-template-columns:1fr 1fr;background:#fffdf9}
+.brands>div{display:grid;place-items:center;padding:12px 6px}
+.brands>div+div{border-left:1px solid #ddd1bf}
+.brands .logo{width:min(92%,330px);height:auto}
+/* 頁首下方左右滿版，像兩扇並排的櫃門；後台不顯示 */
+.bar{border-bottom:1px solid var(--border);padding-inline:max(0px,calc(50% - 540px))}
+body:has(#front[hidden]) .bar{display:none}
+footer .brands{border:1px solid var(--border);border-radius:18px;overflow:hidden;max-width:620px;margin:0 auto 14px}
 .shop span{display:inline-block}
 .shop{color:var(--text);font-weight:700;font-size:1rem;margin-bottom:10px}
-/* 深色模式：logo 有黑字，墊淺色底才清楚，也不改動 logo 原色 */
-@media (prefers-color-scheme:dark){.brands{background:#faf7f2;border-radius:20px;padding:16px 20px!important;margin-top:18px}footer .brands{max-width:560px;margin:0 auto 14px}}
+
 
 /* 載入動畫：櫃門 */
 #intro{position:fixed;inset:0;z-index:50;display:flex;overflow:hidden}
@@ -247,7 +250,6 @@ dialog:focus{outline:none}
 @media (max-width:760px){
   .badge,.brand>span{display:none}
   .brand strong{font-size:1rem}.switch a{padding:0 13px}
-  #front>.brands{margin-bottom:14px}
   .hero{margin:0 -18px;border-radius:0}.hero-text{padding:90px 20px 24px}
   .finder{padding:22px 18px 22px}
   .tone-row{flex-direction:column}.tone-row>b{padding-top:0}
