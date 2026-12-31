@@ -58,16 +58,26 @@ const TEXT_FIELDS = [
 const DEFAULT_TEXT = {
   ctaText: "喜歡這個案例嗎？用 LINE 傳給我們，我們就能依照這個顏色和設備跟您討論與估價。",
   lineId: "@184kzilf", // 店家 LINE 官方帳號 ID
+  phone: "02-2434-6898",
+  address: "基隆市安樂區基金一路214-4號",
   fbCj: "", // 晨家系統櫃 Facebook
   fbJst: "", // 家思特廚具 Facebook
 };
 document.querySelectorAll("[data-t]").forEach((el) => { DEFAULT_TEXT[el.dataset.t] = el.textContent; });
 let text = { ...DEFAULT_TEXT };
 
+const telUrl = (n) => `tel:${n.replace(/[^\d+]/g, "")}`;
 const addFriendUrl = (id) => `https://line.me/R/ti/p/${encodeURIComponent(id)}`;
 function applyText(root, t) {
   const line = root.querySelector("[data-line]");
   if (line) { line.hidden = !t.lineId; line.href = addFriendUrl(t.lineId); }
+  const [tel, map] = [root.querySelector("[data-tel]"), root.querySelector("[data-map]")];
+  if (tel) { tel.hidden = !t.phone; tel.href = telUrl(t.phone); tel.textContent = `電話 ${t.phone}`; }
+  if (map) {
+    map.hidden = !t.address;
+    map.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(t.address)}`;
+    map.textContent = `${t.address}（看地圖）`;
+  }
   root.querySelectorAll("[data-fb]").forEach((a) => { const url = t[a.dataset.fb]; a.hidden = !url; if (url) a.href = url; });
   root.querySelectorAll("[data-t]").forEach((el) => { el.textContent = t[el.dataset.t]; });
 }
@@ -211,6 +221,7 @@ function detailHTML(c) {
     ${c.note ? `<div data-k="note"><div class="h-row"><h3>這個案子的特色</h3>${edit("-note", "修改這個案子的特色")}</div>${c.note.split(/\n{2,}/).map((p) => `<p>${esc(p)}</p>`).join("")}</div>` : ""}
     <div class="cta"><p data-t="ctaText">${esc(text.ctaText)}</p>
       <div><a class="btn line" target="_blank" rel="noopener" href="${esc(lineUrl(share))}">用 LINE 傳給我們</a>
+      ${text.phone ? `<a class="btn" href="${esc(telUrl(text.phone))}">打電話 ${esc(text.phone)}</a>` : ""}
       <button type="button" class="btn" data-copy>複製色號</button></div></div>
   </div>`;
 }
@@ -321,6 +332,8 @@ function drawTextAdmin() {
   <form class="form" data-form="text" novalidate><div class="fields">
     <div class="key"><div><h2>聯絡方式</h2><p>填好後，客人按「用 LINE 傳給我們」會直接開啟您店裡的聊天室。沒填的就不會顯示。</p></div>
       ${field("lineId", "LINE 官方帳號 ID", "例：@abc123", text.lineId, 80)}
+      ${field("phone", "電話", "例：02-1234-5678", text.phone, 30)}
+      ${field("address", "門市地址", "例：基隆市…", text.address, 100)}
       ${field("fbCj", "晨家系統櫃 Facebook 網址", "https://www.facebook.com/…", text.fbCj, 300)}
       ${field("fbJst", "家思特廚具 Facebook 網址", "https://www.facebook.com/…", text.fbJst, 300)}</div>
     ${TEXT_FIELDS.map(([title, list]) => `<div class="block"><h2>${title}</h2>${list.map(([k, label, rows]) => (rows
