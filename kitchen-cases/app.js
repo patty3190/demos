@@ -334,8 +334,8 @@ function drawTextAdmin() {
       ${field("lineId", "LINE 官方帳號 ID", "例：@abc123", text.lineId, 80)}
       ${field("phone", "電話", "例：02-1234-5678", text.phone, 30)}
       ${field("address", "門市地址", "例：基隆市…", text.address, 100)}
-      ${field("fbCj", "晨家系統櫃 Facebook 網址", "https://www.facebook.com/…", text.fbCj, 300)}
-      ${field("fbJst", "家思特廚具 Facebook 網址", "https://www.facebook.com/…", text.fbJst, 300)}</div>
+      ${field("fbJst", "家思特廚具 Facebook 網址", "https://www.facebook.com/…", text.fbJst, 300)}
+      ${field("fbCj", "晨家系統櫃 Facebook 網址", "https://www.facebook.com/…", text.fbCj, 300)}</div>
     ${TEXT_FIELDS.map(([title, list]) => `<div class="block"><h2>${title}</h2>${list.map(([k, label, rows]) => (rows
       ? `<div class="field"><label for="f-${k}">${label}</label><textarea id="f-${k}" name="${k}" rows="${rows}" maxlength="300">${esc(text[k])}</textarea></div>`
       : field(k, label, "", text[k], 60))).join("")}</div>`).join("")}
@@ -373,7 +373,9 @@ async function saveText() {
   for (const k of ["fbCj", "fbJst"]) {
     if (next[k] && !/^https:\/\/([\w-]+\.)?(facebook\.com|fb\.com|fb\.me)\//.test(next[k])) { fail("Facebook 網址不對，請貼上 https://www.facebook.com/ 開頭的網址。"); $(`[name=${k}]`, back).focus(); return; }
   }
-  try { await db.save("text", next); } catch { fail("沒有存成功，請再試一次。"); return; }
+  // 只存改過的字，沒改的之後會跟著網頁預設更新
+  const changed = Object.fromEntries(Object.entries(next).filter(([k, v]) => v !== DEFAULT_TEXT[k]));
+  try { await db.save("text", changed); } catch { fail("沒有存成功，請再試一次。"); return; }
   fail("");
   text = next;
   $("[name=lineId]", back).value = next.lineId;
@@ -654,6 +656,7 @@ function route(e) {
   try {
     cases = (await db.load("cases")) || SEED_CASES;
     text = { ...DEFAULT_TEXT, ...(await db.load("text")) };
+    if (text.shop.startsWith("晨家系統櫃與家思特廚具，")) text.shop = DEFAULT_TEXT.shop; // 舊版預設的品牌順序
     for (const k of ["lineId", "fbCj", "fbJst"]) text[k] ||= DEFAULT_TEXT[k]; // 先前存過文字、但當時還沒有聯絡方式的裝置
     applyText($("#front"), text);
   } catch { /* 無法存取時用內建案例 */ }
